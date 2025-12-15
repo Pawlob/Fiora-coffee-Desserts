@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiora Coffee and Desserts | Bethel's Sweetest Spot</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Including Ethiopic support) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@300;400;500;600;700&family=Noto+Serif+Ethiopic:wght@400;700&family=Noto+Sans+Ethiopic:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            100: '#F9F1D8',
+                            300: '#EEDC9A',
+                            400: '#D4AF37', /* Standard Gold */
+                            500: '#C5A028',
+                            600: '#A3831D',
+                            900: '#5C4809',
+                        },
+                        cream: '#FAFAF5',
+                    },
+                    fontFamily: {
+                        sans: ['Quicksand', 'Noto Sans Ethiopic', 'sans-serif'],
+                        serif: ['Great Vibes', 'Noto Serif Ethiopic', 'cursive'],
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #EEDC9A 0%, #D4AF37 50%, #B49020 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAFAF5; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37; 
+            border-radius: 4px;
+        }
+
+        /* Gold Text Gradient Effect */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #C5A028, #EEDC9A, #C5A028);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Image Hover Zoom */
+        .img-zoom-container {
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .img-zoom {
+            transition: transform 0.5s ease;
+        }
+        .img-zoom-container:hover .img-zoom {
+            transform: scale(1.1);
+        }
+
+        /* Notification Toast */
+        #notification {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #D4AF37;
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 50;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+        }
+
+        #notification.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+        
+        /* Language Toggle Animation */
+        .lang-active {
+            font-weight: bold;
+            color: #A3831D;
+            text-decoration: underline;
+        }
+        
+        /* Menu List Styling */
+        .menu-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px dashed #EEDC9A;
+        }
+        .menu-list-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* NEW: Directional Reveals */
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal-left.active,
+        .reveal-right.active,
+        .reveal-scale.active {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+        }
+
+        /* NEW: Stagger Delays */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+        .delay-500 { transition-delay: 500ms; }
+
+        /* Hero Animation */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 1.2s ease-out forwards;
+        }
+
+        /* Active Nav Link */
+        .nav-link.active-link {
+            color: #D4AF37;
+            position: relative;
+        }
+        .nav-link.active-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #D4AF37;
+        }
+
+        /* Tab Active State */
+        .tab-btn.active-tab {
+            background-color: #D4AF37;
+            color: white;
+            border-color: #D4AF37;
+        }
+
+        /* Logo Shimmer Animation */
+        .logo-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to right, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.8) 50%, 
+                transparent 100%
+            );
+            transform: skewX(-25deg);
+            animation: shimmer 5s infinite; /* Adjusted for 2s movement + 3s pause */
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0% { left: -150%; }
+            40% { left: 150%; } /* Movement takes 40% of 5s = 2 seconds */
+            100% { left: 150%; } /* Stays hidden for remaining 60% = 3 seconds */
+        }
+    </style>
+</head>
+<body class="bg-cream text-stone-800 font-sans antialiased relative overflow-x-hidden">
+
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 z-50 bg-black flex flex-col items-center justify-center transition-opacity duration-1000">
+        <div class="relative flex items-center justify-center mb-8">
+            <!-- Decorative Outer Ring -->
+            <div class="w-40 h-40 border border-white/5 rounded-full absolute"></div>
+            
+            <!-- Spinning Gold Rings -->
+            <div class="w-40 h-40 border-t-2 border-gold-400 rounded-full absolute animate-spin" style="animation-duration: 2s;"></div>
+            <div class="w-32 h-32 border-b-2 border-gold-600 rounded-full absolute animate-spin" style="animation-direction: reverse; animation-duration: 3s;"></div>
+            
+            <!-- Glowing Center -->
+            <div class="absolute inset-0 bg-gold-400/5 rounded-full blur-xl animate-pulse"></div>
+
+            <!-- Logo -->
+            <div class="z-10 bg-black p-3 rounded-full relative">
+                <img src="logo.png" alt="Fiora" class="h-20 w-auto object-contain opacity-90">
+            </div>
+        </div>
+        
+        <!-- Elegant Loading Text -->
+        <div class="text-center space-y-3">
+            <h2 class="font-serif text-3xl text-white tracking-[0.1em] animate-pulse">Fiora</h2>
+            <div class="flex items-center justify-center space-x-2">
+                <span class="h-px w-8 bg-gold-600"></span>
+                <p class="text-gold-400 text-[10px] tracking-widest uppercase font-light">Crafting Sweet Moments</p>
+                <span class="h-px w-8 bg-gold-600"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll To Top Button -->
+    <button id="scrollTopBtn" onclick="scrollToTop()" class="fixed bottom-8 right-8 z-40 bg-gold-400 text-white w-12 h-12 rounded-full shadow-lg hover:bg-gold-600 transition-all duration-300 transform translate-y-20 opacity-0 flex items-center justify-center">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[60] bg-black/95 hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300" onclick="closeLightbox()">
+        <button class="absolute top-4 right-4 text-white text-4xl hover:text-gold-400 transition">&times;</button>
+        <img id="lightbox-img" src="" class="max-h-[90vh] max-w-full object-contain shadow-2xl border-4 border-white/10" onclick="event.stopPropagation()" />
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 bg-transparent py-2 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-50">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="transition duration-300">
+                        <img src="logo.png" alt="Fiora" class="h-24 w-auto object-contain">
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="#home" data-i18n="nav_home" class="nav-link text-white hover:text-gold-400 uppercase tracking-widest text-xs font-bold transition duration-300">Home</a>
+                    <a href="#about" data-i18n="nav_story" class="nav-link text-white hover:text-gold-400 uppercase tracking-widest text-xs font-bold transition duration-300">Our Story</a>
+                    <a href="#menu" data-i18n="nav_menu" class="nav-link text-white hover:text-gold-400 uppercase tracking-widest text-xs font-bold transition duration-300">Menu</a>
+                    <a href="#gallery" data-i18n="nav_gallery" class="nav-link text-white hover:text-gold-400 uppercase tracking-widest text-xs font-bold transition duration-300">Gallery</a>
+                    <a href="#contact" data-i18n="nav_reserve" class="nav-link text-white hover:text-gold-400 uppercase tracking-widest text-xs font-bold transition duration-300">Location</a>
+                    
+                    <!-- Language Switcher -->
+                    <div class="flex items-center space-x-2 border-l border-gold-400 pl-4 ml-2">
+                        <button onclick="switchLanguage('en')" id="btn-en" class="text-xs font-bold uppercase text-white hover:text-gold-400 lang-active transition-colors">EN</button>
+                        <span class="text-stone-500">|</span>
+                        <button onclick="switchLanguage('am')" id="btn-am" class="text-xs font-bold uppercase text-white hover:text-gold-400 transition-colors">አማ</button>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center space-x-4">
+                      <!-- Mobile Language Switcher -->
+                      <div class="flex items-center space-x-1">
+                        <button onclick="switchLanguage('en')" class="text-xs font-bold uppercase text-gold-400">EN</button>
+                        <span class="text-gold-600">/</span>
+                        <button onclick="switchLanguage('am')" class="text-xs font-bold uppercase text-gold-400">አማ</button>
+                    </div>
+                    <button id="mobile-menu-btn" class="text-gold-400 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="md:hidden absolute w-full top-20 left-0 bg-black border-t border-gold-900 shadow-lg transform origin-top scale-y-0 opacity-0 invisible transition-all duration-300 ease-in-out z-40">
+            <div class="px-4 pt-4 pb-6 space-y-2 text-center">
+                <a href="#home" data-i18n="nav_home" class="block px-3 py-2 text-white hover:text-gold-400 hover:bg-white/10 uppercase tracking-widest text-xs font-bold">Home</a>
+                <a href="#about" data-i18n="nav_story" class="block px-3 py-2 text-white hover:text-gold-400 hover:bg-white/10 uppercase tracking-widest text-xs font-bold">Our Story</a>
+                <a href="#menu" data-i18n="nav_menu" class="block px-3 py-2 text-white hover:text-gold-400 hover:bg-white/10 uppercase tracking-widest text-xs font-bold">Menu</a>
+                <a href="#gallery" data-i18n="nav_gallery" class="block px-3 py-2 text-white hover:text-gold-400 hover:bg-white/10 uppercase tracking-widest text-xs font-bold">Gallery</a>
+                <a href="#contact" data-i18n="nav_reserve" class="block px-3 py-2 text-white hover:text-gold-400 hover:bg-white/10 uppercase tracking-widest text-xs font-bold">Location</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-20 h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+        <!-- Background Video Parallax -->
+        <div class="absolute inset-0 z-0">
+            <video 
+                autoplay 
+                muted 
+                loop 
+                playsinline 
+                poster="https://images.unsplash.com/photo-1551024601-564d6d674f33?q=80&w=2069&auto=format&fit=crop"
+                class="w-full h-full object-cover object-center opacity-90 transition-transform duration-1000 ease-out" 
+                id="hero-bg">
+                <!-- Fallback to poster since video file is local -->
+                <source src="hero-bg.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <!-- Changed from bg-white/30 to bg-black/50 for dark overlay -->
+            <div class="absolute inset-0 bg-black/50"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-cream via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mb-20 reveal active">
+            <span data-i18n="hero_welcome" class="block text-gold-400 tracking-[0.3em] uppercase text-sm font-bold mb-4 animate-fade-in-up">Welcome to</span>
+            <h1 class="font-serif text-6xl md:text-8xl text-white mb-6 drop-shadow-sm">
+                Fiora <span class="text-gold-400">Desserts</span>
+            </h1>
+            <p data-i18n="hero_subtitle" class="text-stone-100 text-lg md:text-xl font-light mb-10 max-w-2xl mx-auto leading-relaxed">
+                A new dessert spot located in the Bethel area of Addis Ababa, known for specialty desserts and coffee drinks, including our famous Fiora Dubai Chocolate Bar.
+            </p>
+        </div>
+
+        <!-- Buttons moved to bottom -->
+        <div class="absolute bottom-16 left-0 w-full z-20 flex flex-row gap-3 md:gap-4 justify-center items-center reveal active">
+            <a href="#menu" data-i18n="btn_view_menu" class="px-5 md:px-8 py-3 bg-white border border-gold-400 text-gold-600 font-bold uppercase tracking-widest text-[10px] md:text-xs hover:bg-gold-400 hover:text-white transition duration-300 whitespace-nowrap shadow-lg">
+                View Menu
+            </a>
+            <a href="#contact" data-i18n="btn_book_table" class="px-5 md:px-8 py-3 bg-gold-400 text-white font-bold uppercase tracking-widest text-[10px] md:text-xs hover:bg-gold-600 transition duration-300 shadow-xl shadow-gold-200 whitespace-nowrap">
+                Visit Us
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- Added reveal-left -->
+                <div class="w-full lg:w-1/2 relative reveal-left">
+                    <div class="absolute -top-4 -left-4 w-full h-full border-2 border-gold-300 z-0 hidden md:block"></div>
+                    <div class="relative z-10 overflow-hidden shadow-2xl group">
+                        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2070&auto=format&fit=crop" alt="Interior Aesthetic" class="w-full h-auto object-cover group-hover:scale-105 transition duration-1000 ease-in-out">
+                    </div>
+                </div>
+                <!-- Added reveal-right -->
+                <div class="w-full lg:w-1/2 text-center lg:text-left reveal-right">
+                    <h2 class="font-serif text-5xl text-stone-800 mb-6"><span data-i18n="about_title_1">A Symphony in</span> <span class="text-gold-500" data-i18n="about_title_2">Gold & White</span></h2>
+                    <div class="w-16 h-1 bg-gold-400 mx-auto lg:mx-0 mb-8"></div>
+                    <p data-i18n="about_text_1" class="text-stone-600 leading-loose mb-6">
+                        <strong>Fiora Coffee and Desserts</strong> is the newest addition to the Bethel area, bringing a touch of luxury to your daily coffee run. We specialize in crafting unique dessert experiences that blend international trends with local warmth.
+                    </p>
+                    <p data-i18n="about_text_2" class="text-stone-600 leading-loose mb-8">
+                        Our interiors reflect our philosophy: clean, modern lines accented with the warmth and opulence of gold finishes. From our signature Dubai Strawberry Cup to our artisanal coffee, every item is crafted as a piece of edible art.
+                    </p>
+                    
+                    <div class="grid grid-cols-3 gap-4 border-t border-gold-100 pt-8">
+                        <!-- Added reveal-scale and delays to icons -->
+                        <div class="text-center group hover:-translate-y-2 transition duration-300 reveal-scale delay-100">
+                            <i class="fas fa-certificate text-gold-400 text-2xl mb-2 group-hover:text-gold-600 transition"></i>
+                            <p data-i18n="feature_artisan" class="text-xs uppercase tracking-widest text-stone-500">Specialty</p>
+                        </div>
+                        <div class="text-center group hover:-translate-y-2 transition duration-300 reveal-scale delay-200">
+                            <i class="fas fa-coffee text-gold-400 text-2xl mb-2 group-hover:text-gold-600 transition"></i>
+                            <p data-i18n="feature_pairings" class="text-xs uppercase tracking-widest text-stone-500">Coffee</p>
+                        </div>
+                        <div class="text-center group hover:-translate-y-2 transition duration-300 reveal-scale delay-300">
+                            <i class="fas fa-star text-gold-400 text-2xl mb-2 group-hover:text-gold-600 transition"></i>
+                            <p data-i18n="feature_luxury" class="text-xs uppercase tracking-widest text-stone-500">Luxury</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-cream relative">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-gold-100 rounded-full blur-3xl opacity-20 -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 reveal">
+                <span data-i18n="menu_subtitle" class="text-gold-600 uppercase tracking-widest text-xs font-bold">Curated Selections</span>
+                <h2 data-i18n="menu_title" class="font-serif text-5xl mt-3 text-stone-800">The Menu</h2>
+                <div class="w-24 h-px bg-gold-400 mx-auto mt-6"></div>
+            </div>
+
+            <!-- Menu Filter Tabs -->
+            <div class="flex justify-center gap-4 mb-12 reveal">
+                <button onclick="filterMenu('all')" class="tab-btn active-tab px-6 py-2 border border-gold-400 text-gold-600 uppercase text-xs font-bold tracking-widest hover:bg-gold-400 hover:text-white transition duration-300" id="tab-all">All</button>
+                <button onclick="filterMenu('desserts')" class="tab-btn px-6 py-2 border border-gold-400 text-gold-600 uppercase text-xs font-bold tracking-widest hover:bg-gold-400 hover:text-white transition duration-300" id="tab-desserts">Signature Desserts</button>
+                <button onclick="filterMenu('beverages')" class="tab-btn px-6 py-2 border border-gold-400 text-gold-600 uppercase text-xs font-bold tracking-widest hover:bg-gold-400 hover:text-white transition duration-300" id="tab-beverages">Beverages</button>
+            </div>
+
+            <!-- Section 1: Visual Grid (Desserts) -->
+            <div id="section-desserts" class="transition-all duration-500 ease-in-out">
+                <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-8 mb-20">
+                    <!-- Item 1 -->
+                    <div class="bg-white p-3 md:p-6 shadow-sm hover:shadow-xl hover:shadow-gold-100/50 transition duration-300 border border-transparent hover:border-gold-200 group transform hover:-translate-y-1">
+                        <div class="h-32 md:h-48 overflow-hidden mb-3 md:mb-6 relative">
+                            <img src="https://images.unsplash.com/photo-1605292356183-a77d0a9c9d1d?q=80&w=1974&auto=format&fit=crop" alt="Fiora Dubai Chocolate Bar" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <span data-i18n="badge_new" class="absolute top-2 right-2 md:top-4 md:right-4 bg-white text-gold-600 px-2 py-0.5 md:px-3 md:py-1 text-[10px] md:text-xs font-bold uppercase tracking-widest shadow-sm">Bestseller</span>
+                        </div>
+                        <div class="flex justify-between items-baseline mb-2 flex-col md:flex-row">
+                            <h3 data-i18n="item_1_title" class="font-sans font-bold text-sm md:text-xl text-stone-800">Fiora Dubai Chocolate Bar</h3>
+                            <span data-i18n="item_1_price" class="text-gold-500 font-bold font-sans italic text-xs md:text-base">Ask Price</span>
+                        </div>
+                        <p data-i18n="item_1_desc" class="text-stone-500 text-[10px] md:text-sm leading-relaxed mb-2 md:mb-4">Our signature viral sensation. Rich chocolate filled with creamy pistachio kunafa.</p>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="bg-white p-3 md:p-6 shadow-sm hover:shadow-xl hover:shadow-gold-100/50 transition duration-300 border border-transparent hover:border-gold-200 group transform hover:-translate-y-1">
+                        <div class="h-32 md:h-48 overflow-hidden mb-3 md:mb-6">
+                            <img src="https://images.unsplash.com/photo-1602351447937-745cb720612f?q=80&w=1978&auto=format&fit=crop" alt="Dubai Strawberry Cup" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="flex justify-between items-baseline mb-2 flex-col md:flex-row">
+                            <h3 data-i18n="item_2_title" class="font-sans font-bold text-sm md:text-xl text-stone-800">Dubai Strawberry Cup</h3>
+                            <span data-i18n="item_2_price" class="text-gold-500 font-bold font-sans italic text-xs md:text-base">Ask Price</span>
+                        </div>
+                        <p data-i18n="item_2_desc" class="text-stone-500 text-[10px] md:text-sm leading-relaxed mb-2 md:mb-4">Luscious layers of fresh strawberries, cream, and decadent melted chocolate.</p>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="bg-white p-3 md:p-6 shadow-sm hover:shadow-xl hover:shadow-gold-100/50 transition duration-300 border border-transparent hover:border-gold-200 group transform hover:-translate-y-1">
+                        <div class="h-32 md:h-48 overflow-hidden mb-3 md:mb-6">
+                            <img src="https://images.unsplash.com/photo-1519340333755-56e9c1d04579?q=80&w=2070&auto=format&fit=crop" alt="Cheesecake" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="flex justify-between items-baseline mb-2 flex-col md:flex-row">
+                            <h3 data-i18n="item_3_title" class="font-sans font-bold text-sm md:text-xl text-stone-800">White Chocolate Tart</h3>
+                            <span data-i18n="item_3_price" class="text-gold-500 font-bold font-sans italic text-xs md:text-base">1,000 ETB</span>
+                        </div>
+                        <p data-i18n="item_3_desc" class="text-stone-500 text-[10px] md:text-sm leading-relaxed mb-2 md:mb-4">Crisp buttery pastry, white chocolate mousse, topped with fresh white currants.</p>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="bg-white p-3 md:p-6 shadow-sm hover:shadow-xl hover:shadow-gold-100/50 transition duration-300 border border-transparent hover:border-gold-200 group transform hover:-translate-y-1">
+                        <div class="h-32 md:h-48 overflow-hidden mb-3 md:mb-6">
+                            <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?q=80&w=1974&auto=format&fit=crop" alt="Pancakes" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="flex justify-between items-baseline mb-2 flex-col md:flex-row">
+                            <h3 data-i18n="item_4_title" class="font-sans font-bold text-sm md:text-xl text-stone-800">Honey Gold Stack</h3>
+                            <span data-i18n="item_4_price" class="text-gold-500 font-bold font-sans italic text-xs md:text-base">1,600 ETB</span>
+                        </div>
+                        <p data-i18n="item_4_desc" class="text-stone-500 text-[10px] md:text-sm leading-relaxed mb-2 md:mb-4">Fluffy soufflé pancakes, honeycomb butter, drizzled with amber maple syrup.</p>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="bg-white p-3 md:p-6 shadow-sm hover:shadow-xl hover:shadow-gold-100/50 transition duration-300 border border-transparent hover:border-gold-200 group transform hover:-translate-y-1">
+                        <div class="h-32 md:h-48 overflow-hidden mb-3 md:mb-6">
+                            <img src="https://images.unsplash.com/photo-1548848221-0c2e497ed557?q=80&w=2070&auto=format&fit=crop" alt="Eclairs" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="flex justify-between items-baseline mb-2 flex-col md:flex-row">
+                            <h3 data-i18n="item_5_title" class="font-sans font-bold text-sm md:text-xl text-stone-800">Hazelnut Éclair</h3>
+                            <span data-i18n="item_5_price" class="text-gold-500 font-bold font-sans italic text-xs md:text-base">900 ETB</span>
+                        </div>
+                        <p data-i18n="item_5_desc" class="text-stone-500 text-[10px] md:text-sm leading-relaxed mb-2 md:mb-4">Choux pastry filled with praline cream, glazed in gold dust.</p>
+                    </div>
+
+                    <!-- Item 6 -->
+                    <div class="bg-white p-3 md:p-6 shadow-sm hover:shadow-xl hover:shadow-gold-100/50 transition duration-300 border border-transparent hover:border-gold-200 group transform hover:-translate-y-1">
+                        <div class="h-32 md:h-48 overflow-hidden mb-3 md:mb-6">
+                            <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=1974&auto=format&fit=crop" alt="Champagne" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="flex justify-between items-baseline mb-2 flex-col md:flex-row">
+                            <h3 data-i18n="item_6_title" class="font-sans font-bold text-sm md:text-xl text-stone-800">Bubbly & Sweet</h3>
+                            <span data-i18n="item_6_price" class="text-gold-500 font-bold font-sans italic text-xs md:text-base">2,200 ETB</span>
+                        </div>
+                        <p data-i18n="item_6_desc" class="text-stone-500 text-[10px] md:text-sm leading-relaxed mb-2 md:mb-4">A glass of prosecco served with a trio of our signature white chocolate truffles.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Beverages and Extras List -->
+            <div id="section-beverages" class="transition-all duration-500 ease-in-out reveal">
+                 <div class="text-center mb-8">
+                    <span data-i18n="beverage_subtitle" class="text-gold-600 uppercase tracking-widest text-xs font-bold">Coffee & Dessert</span>
+                    <h2 data-i18n="beverage_title" class="font-serif text-5xl mt-3 text-stone-800">Beverages & Extras</h2>
+                    <div class="w-24 h-px bg-gold-400 mx-auto mt-6"></div>
+                </div>
+
+                <!-- Container for Dynamic Beverage Cards -->
+                <div id="beverage-container" class="space-y-16">
+                    <!-- Content will be injected by JS -->
+                </div>
+            </div>
+            
+            <p data-i18n="price_note" class="text-center text-xs text-stone-500 italic mt-12 reveal">
+                All Prices Include 15% VAT and 5% Service Charge
+            </p>
+        </div>
+    </section>
+
+    <!-- Visual Gallery Section (Carousel Slider) -->
+    <!-- Added reveal-scale to the section -->
+    <section id="gallery" class="py-0 bg-white relative reveal-scale">
+        <div class="relative w-full h-[400px] md:h-[600px] overflow-hidden group">
+            <!-- Carousel Track -->
+            <div id="carousel-track" class="flex transition-transform duration-700 ease-in-out h-full">
+                <!-- Slide 1 -->
+                <div class="min-w-full h-full relative cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=2136&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=2136&auto=format&fit=crop" class="w-full h-full object-cover" alt="Detail">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60"></div>
+                    <div class="absolute bottom-10 left-10 text-white opacity-0 group-hover:opacity-100 transition duration-500 transform translate-y-4 group-hover:translate-y-0">
+                        <p class="font-serif text-3xl italic">Exquisite Details</p>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="min-w-full h-full relative cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1974&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover" alt="Cake">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60"></div>
+                    <div class="absolute bottom-10 left-10 text-white opacity-0 group-hover:opacity-100 transition duration-500 transform translate-y-4 group-hover:translate-y-0">
+                        <p class="font-serif text-3xl italic">Signature Cakes</p>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="min-w-full h-full relative cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1587314168485-3236d6710814?q=80&w=1978&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?q=80&w=1978&auto=format&fit=crop" class="w-full h-full object-cover" alt="Interior">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60"></div>
+                    <div class="absolute bottom-10 left-10 text-white opacity-0 group-hover:opacity-100 transition duration-500 transform translate-y-4 group-hover:translate-y-0">
+                        <p class="font-serif text-3xl italic">Elegant Ambience</p>
+                    </div>
+                </div>
+                <!-- Slide 4 -->
+                <div class="min-w-full h-full relative cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1621303837174-89787a7d4729?q=80&w=1936&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?q=80&w=1936&auto=format&fit=crop" class="w-full h-full object-cover" alt="Detail">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60"></div>
+                    <div class="absolute bottom-10 left-10 text-white opacity-0 group-hover:opacity-100 transition duration-500 transform translate-y-4 group-hover:translate-y-0">
+                        <p class="font-serif text-3xl italic">Culinary Art</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arrow Controls -->
+            <button class="absolute top-1/2 left-4 md:left-8 -translate-y-1/2 bg-white/10 hover:bg-gold-400 text-white hover:text-white w-12 h-12 rounded-full backdrop-blur-md transition duration-300 flex items-center justify-center border border-white/20 shadow-lg z-10" onclick="prevSlide()">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="absolute top-1/2 right-4 md:right-8 -translate-y-1/2 bg-white/10 hover:bg-gold-400 text-white hover:text-white w-12 h-12 rounded-full backdrop-blur-md transition duration-300 flex items-center justify-center border border-white/20 shadow-lg z-10" onclick="nextSlide()">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <!-- Dots Indicators -->
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-3 z-10">
+                <button onclick="goToSlide(0)" class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all duration-300"></button>
+                <button onclick="goToSlide(1)" class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all duration-300"></button>
+                <button onclick="goToSlide(2)" class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all duration-300"></button>
+                <button onclick="goToSlide(3)" class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all duration-300"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation/Contact Section -->
+    <section id="contact" class="py-20 bg-stone-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-gold-300 via-gold-500 to-gold-300"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row gap-12">
+                <!-- Info (Added reveal-left) -->
+                <div class="w-full md:w-1/2 reveal-left">
+                    <span data-i18n="contact_subtitle" class="text-gold-400 uppercase tracking-widest text-xs font-bold mb-2 block">Location</span>
+                    <h2 data-i18n="contact_title" class="font-serif text-5xl mb-6 text-white">Visit Our Lounge</h2>
+                    <p data-i18n="contact_desc" class="text-stone-400 mb-8 font-light">
+                        Experience our golden ambience in person. We are located in the heart of the city. For large parties, please contact us by phone.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 delay-100 reveal-left group">
+                            <div class="text-gold-400 mt-1 text-xl group-hover:scale-110 transition"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <h4 data-i18n="label_address" class="font-bold text-white uppercase text-xs tracking-widest mb-1">Address</h4>
+                                <p data-i18n="val_address" class="text-stone-400 text-sm font-light leading-relaxed">Bethel, in front of BGS<br>Addis Ababa</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 delay-200 reveal-left group">
+                            <div class="text-gold-400 mt-1 text-xl group-hover:scale-110 transition"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <h4 data-i18n="label_hours" class="font-bold text-white uppercase text-xs tracking-widest mb-1">Hours</h4>
+                                <p data-i18n="val_hours" class="text-stone-400 text-sm font-light leading-relaxed">Please contact us for specific opening hours.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 delay-300 reveal-left group">
+                            <div class="text-gold-400 mt-1 text-xl group-hover:scale-110 transition"><i class="fas fa-phone-alt"></i></div>
+                            <div>
+                                <h4 data-i18n="label_contact" class="font-bold text-white uppercase text-xs tracking-widest mb-1">Contact</h4>
+                                <p class="text-stone-400 text-sm font-light leading-relaxed">+251 91 279 1979<br>@fioradesserts.coffee</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 delay-400 reveal-left group">
+                            <div class="text-gold-400 mt-1 text-xl group-hover:scale-110 transition"><i class="fas fa-utensils"></i></div>
+                            <div>
+                                <h4 data-i18n="label_services" class="font-bold text-white uppercase text-xs tracking-widest mb-1">Service Options</h4>
+                                <p data-i18n="val_services" class="text-stone-400 text-sm font-light leading-relaxed">Offers dine-in, takeout, and delivery services.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map (Added reveal-right) -->
+                <div class="w-full md:w-1/2 h-[400px] bg-white/5 border border-white/10 rounded-sm overflow-hidden relative group reveal-right">
+                    <!-- Custom Map Filter for Aesthetic -->
+                    <iframe 
+                        width="100%" 
+                        height="100%" 
+                        frameborder="0" 
+                        scrolling="no" 
+                        marginheight="0" 
+                        marginwidth="0" 
+                        src="https://maps.google.com/maps?q=2M5W%2B83Q%2C+Addis+Ababa&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        class="w-full h-full transition duration-500 opacity-80 group-hover:opacity-100 invert-[0.8] grayscale-[0.5] contrast-[1.2]"
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                    <!-- Gold Border Overlay -->
+                    <div class="absolute inset-0 border-2 border-white/5 pointer-events-none group-hover:border-gold-400/30 transition duration-500"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-gold-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-row justify-between items-center mb-8">
+                <!-- Logo -->
+                <div class="mb-0">
+                    <img src="logo.png" alt="Fiora" class="h-12 md:h-20 w-auto object-contain">
+                </div>
+
+                <!-- Social Icons -->
+                <div class="flex space-x-4 md:space-x-8 text-stone-400">
+                    <a href="https://instagram.com/fioradesserts.coffee" target="_blank" class="hover:text-gold-600 transition hover:scale-110 transform duration-200">
+                        <i class="fab fa-instagram text-2xl"></i>
+                    </a>
+                    <a href="#" class="hover:text-gold-600 transition hover:scale-110 transform duration-200">
+                        <i class="fab fa-facebook-f text-2xl"></i>
+                    </a>
+                    <a href="#" class="hover:text-gold-600 transition hover:scale-110 transform duration-200">
+                        <i class="fab fa-tiktok text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-stone-800 pt-8 text-center md:text-left">
+                <p class="text-stone-500 text-xs tracking-widest uppercase">
+                    &copy; 2025 Fiora Coffee and Desserts. Addis Ababa. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Element -->
+    <div id="notification">Request Sent Successfully</div>
+
+    <script>
+        // --- Preloader & Scroll Logic ---
+        window.onload = function() {
+            // Hide Preloader
+            const preloader = document.getElementById('preloader');
+            preloader.classList.add('opacity-0');
+            setTimeout(() => {
+                preloader.style.display = 'none';
+                
+                // Trigger observer for reveal elements after load
+                initObserver();
+                
+                // Trigger scroll handler once to set initial nav state correctly
+                window.onscroll(); 
+            }, 700);
+        };
+
+        // Scroll Animation Observer
+        function initObserver() {
+            // Updated to include new animation classes
+            const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            reveals.forEach(element => {
+                observer.observe(element);
+            });
+        }
+
+        // --- Active Nav Link & Scroll To Top ---
+        window.onscroll = function() {
+            const navbar = document.getElementById('navbar');
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            const heroBg = document.getElementById('hero-bg');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            // Navbar Background & Shadow
+            if (window.scrollY > 50) {
+                // Scrolled state: Black Background
+                navbar.classList.add('bg-black/95', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-gold-900');
+                navbar.classList.remove('bg-transparent', 'py-2');
+                
+                // Keep text white/gold (removed the switch to dark text)
+            } else {
+                // Hero state (Transparent)
+                navbar.classList.remove('bg-black/95', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-gold-900');
+                navbar.classList.add('bg-transparent', 'py-2');
+            }
+
+            // Scroll Top Button Visibility
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.remove('opacity-0', 'translate-y-20');
+            } else {
+                scrollTopBtn.classList.add('opacity-0', 'translate-y-20');
+            }
+
+            // Simple Parallax for Hero
+            if (heroBg && window.scrollY < 600) {
+                heroBg.style.transform = `translateY(${window.scrollY * 0.4}px)`;
+            }
+
+            // Active Menu Highlighting
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(sec => {
+                let top = window.scrollY;
+                let offset = sec.offsetTop - 150;
+                let height = sec.offsetHeight;
+                let id = sec.getAttribute('id');
+                
+                if (top >= offset && top < offset + height) {
+                    navLinks.forEach(links => {
+                        links.classList.remove('active-link');
+                        if (links.getAttribute('href') === '#' + id) {
+                            links.classList.add('active-link');
+                        }
+                    });
+                }
+            });
+        };
+
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // --- Lightbox Logic ---
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightbox.classList.remove('hidden');
+            // Force reflow
+            void lightbox.offsetWidth; 
+            lightbox.classList.remove('opacity-0');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0');
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 300);
+        }
+
+        // --- Menu Filter Logic ---
+        function filterMenu(category) {
+            // Update Buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active-tab', 'bg-gold-400', 'text-white'));
+            const activeBtn = document.getElementById('tab-' + category);
+            activeBtn.classList.add('active-tab', 'bg-gold-400', 'text-white'); // Ensure active styles are applied
+            
+            const secDesserts = document.getElementById('section-desserts');
+            const secBeverages = document.getElementById('section-beverages');
+
+            if (category === 'all') {
+                secDesserts.style.display = 'block';
+                secBeverages.style.display = 'block';
+                setTimeout(() => {
+                    secDesserts.style.opacity = '1';
+                    secDesserts.style.transform = 'translateY(0)';
+                    secBeverages.style.opacity = '1';
+                    secBeverages.style.transform = 'translateY(0)';
+                }, 50);
+            } else if (category === 'desserts') {
+                secBeverages.style.opacity = '0';
+                secBeverages.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    secBeverages.style.display = 'none';
+                    secDesserts.style.display = 'block';
+                    setTimeout(() => {
+                        secDesserts.style.opacity = '1';
+                        secDesserts.style.transform = 'translateY(0)';
+                    }, 50);
+                }, 300);
+            } else if (category === 'beverages') {
+                secDesserts.style.opacity = '0';
+                secDesserts.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    secDesserts.style.display = 'none';
+                    secBeverages.style.display = 'block';
+                    setTimeout(() => {
+                        secBeverages.style.opacity = '1';
+                        secBeverages.style.transform = 'translateY(0)';
+                    }, 50);
+                }, 300);
+            }
+        }
+
+        // --- Carousel Logic ---
+        let currentSlide = 0;
+        const totalSlides = 4;
+        let slideInterval;
+
+        function updateCarousel() {
+            const track = document.getElementById('carousel-track');
+            if(track) {
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // Update dots
+                const dots = document.querySelectorAll('.carousel-dot');
+                dots.forEach((dot, index) => {
+                    if(index === currentSlide) {
+                        dot.classList.remove('bg-white/50');
+                        dot.classList.add('bg-gold-400', 'scale-125');
+                    } else {
+                        dot.classList.add('bg-white/50');
+                        dot.classList.remove('bg-gold-400', 'scale-125');
+                    }
+                });
+            }
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+            resetInterval();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+            resetInterval();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+            resetInterval();
+        }
+
+        function startSlideShow() {
+            slideInterval = setInterval(nextSlide, 5000); // Auto-slide every 5 seconds
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            startSlideShow();
+        }
+
+        // Initialize Carousel
+        document.addEventListener('DOMContentLoaded', () => {
+            generateMenuLists('en');
+            updateCarousel(); // Set initial state
+            startSlideShow(); // Start auto-play
+        });
+
+        // --- Localization Logic (Existing) ---
+        // Data for Drinks and Extras
+        const beverages = {
+            iced_regular: {
+                title_en: "Iced Drink / Regulars",
+                title_am: "ቀዝቃዛ መጠጦች / መደበኛ",
+                items: [
+                    { id: "drk_iced_coffee", en: "Iced Coffee", am: "አይስ ቡና", price: "165", img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "drk_iced_latte_crm", en: "Ice Latte with Ice Creme", am: "አይስ ላቴ ከ አይስ ክሬም ጋር", price: "360", img: "https://images.unsplash.com/photo-1553909489-cd47e3321179?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "drk_iced_latte", en: "Ice Latte", am: "አይስ ላቴ", price: "189", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=2069&auto=format&fit=crop" },
+                    { id: "drk_water_half", en: "Half Liter Water", am: "ግማሽ ሊትር ውሃ", price: "48", img: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?q=80&w=1978&auto=format&fit=crop" },
+                    { id: "drk_water_one", en: "One Liter Water", am: "አንድ ሊትር ውሃ", price: "71", img: "https://images.unsplash.com/photo-1564419320461-6870880221ad?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "drk_sparkling", en: "Sparkling Mineral Water", am: "ጋዝ ያለው ውሃ", price: "83", img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=2070&auto=format&fit=crop" },
+                    { id: "drk_iced_tea", en: "Iced Tea", am: "አይስ ሻይ", price: "152", img: "https://images.unsplash.com/photo-1499638673689-79a0b5115d87?q=80&w=1964&auto=format&fit=crop" },
+                    { id: "drk_iced_mocha", en: "Ice Mocha", am: "አይስ ሞካ", price: "270", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "drk_iced_caramel", en: "Ice Caramel Latte", am: "አይስ ካራሜል ላቴ", price: "270", img: "https://images.unsplash.com/photo-1571328003758-4a392125193b?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "drk_iced_vanilla", en: "Ice Vanilla Latte", am: "አይስ ቫኒላ ላቴ", price: "270", img: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?q=80&w=2028&auto=format&fit=crop" }
+                ]
+            },
+            iced_special: {
+                title_en: "Iced Drink / Specials",
+                title_am: "ቀዝቃዛ መጠጦች / ልዩ",
+                items: [
+                    { id: "drk_affogato", en: "Affogato", am: "አፎጋቶ", price: "247", img: "https://images.unsplash.com/photo-1594261623838-8869188e7349?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "drk_oreo_frap", en: "Oreo Frappuccino", am: "ኦሪዮ ፍራፑቺኖ", price: "436", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "drk_caramel_frap", en: "Caramel Frappuccino", am: "ካራሜል ፍራፑቺኖ", price: "386", img: "https://images.unsplash.com/photo-1624641663989-4e785501d51c?q=80&w=1934&auto=format&fit=crop" },
+                    { id: "drk_milkshake", en: "Milkshake", am: "ሚልክ ሼክ", price: "358", img: "https://images.unsplash.com/photo-1579954115567-dff2eeb6fdeb?q=80&w=2070&auto=format&fit=crop" },
+                    { id: "drk_freakshake", en: "Freakshake", am: "ፍሪክ ሼክ", price: "746", img: "https://images.unsplash.com/photo-1577805947697-89e18249d767?q=80&w=1996&auto=format&fit=crop" },
+                    { id: "drk_vanilla_frap", en: "Vanilla Frappuccino", am: "ቫኒላ ፍራፑቺኖ", price: "380", img: "https://images.unsplash.com/photo-1589715511210-67504f74d08b?q=80&w=1974&auto=format&fit=crop" }
+                ]
+            },
+            matcha: {
+                title_en: "Matcha Drinks",
+                title_am: "ማቻ መጠጦች",
+                items: [
+                    { id: "drk_matcha_macch", en: "Matcha Macchiato", am: "ማቻ ማኪያቶ", price: "231", img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?q=80&w=2071&auto=format&fit=crop" },
+                    { id: "drk_hot_matcha", en: "Hot Matcha Latte", am: "ትኩስ ማቻ ላቴ", price: "305", img: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=2070&auto=format&fit=crop" },
+                    { id: "drk_matcha_oat", en: "Matcha Oat Latte", am: "ማቻ ኦት ላቴ", price: "383", img: "https://images.unsplash.com/photo-1626079633800-45738622c4f4?q=80&w=2070&auto=format&fit=crop" },
+                    { id: "drk_matcha_caramel", en: "Matcha Caramel Latte", am: "ማቻ ካራሜል ላቴ", price: "383", img: "https://images.unsplash.com/photo-1596449802099-270830722c32?q=80&w=2070&auto=format&fit=crop" },
+                    { id: "drk_matcha_ice", en: "Matcha Ice Latte", am: "ማቻ አይስ ላቴ", price: "367", img: "https://images.unsplash.com/photo-1577626388484-934338575a7e?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "drk_matcha_affogato", en: "Matcha Affogato", am: "ማቻ አፎጋቶ", price: "398", img: "https://images.unsplash.com/photo-1583226993132-720da5d61081?q=80&w=1974&auto=format&fit=crop" }
+                ]
+            },
+            extras: {
+                title_en: "Extras",
+                title_am: "ሌሎች",
+                items: [
+                    { id: "ext_cone", en: "Ice Creme Cone", am: "አይስ ክሬም ኮን", price: "100", img: "https://images.unsplash.com/photo-1580915411954-282cb1b0d780?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "ext_cup", en: "Ice Creme Cup", am: "አይስ ክሬም ኩባያ", price: "40", img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=1976&auto=format&fit=crop" },
+                    { id: "ext_juice_cup", en: "Takeaway Juice Cup", am: "የጁስ መያዣ (ይዞ ለመሄድ)", price: "47", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "ext_donut_box", en: "Takeaway Donut Box", am: "የዶናት ሳጥን", price: "76", img: "https://images.unsplash.com/photo-1533089862017-5614ec42e716?q=80&w=2070&auto=format&fit=crop" },
+                    { id: "ext_cookie_box", en: "Takeaway Cookie Box", am: "የኩኪ ሳጥን", price: "40", img: "https://images.unsplash.com/photo-1499636138143-bd630f5cf388?q=80&w=2070&auto=format&fit=crop" },
+                    { id: "ext_hot_cup", en: "Takeaway Hot Cup", am: "የሞቅ መጠጥ መያዣ", price: "47", img: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "ext_honey", en: "Extra Honey", am: "ተጨማሪ ማር", price: "90", img: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?q=80&w=2080&auto=format&fit=crop" }
+                ]
+            }
+        };
+
+        let currentLang = 'en';
+        let currentBevFilter = 'all';
+
+        function generateMenuLists(lang) {
+            const container = document.getElementById('beverage-container');
+            let mainHtml = '';
+
+            // Loop through each beverage category
+            for (const key in beverages) {
+                // Filter logic
+                if (currentBevFilter !== 'all' && key !== currentBevFilter) continue;
+
+                const category = beverages[key];
+                const categoryTitle = lang === 'am' ? category.title_am : category.title_en;
+                
+                // Build Grid Items
+                let itemsHtml = '';
+                category.items.forEach(item => {
+                    const name = lang === 'am' ? item.am : item.en;
+                    const price = item.price;
+                    const img = item.img;
+                    
+                    itemsHtml += `
+                    <div class="bg-white p-3 md:p-6 shadow-sm hover:shadow-xl hover:shadow-gold-100/50 transition duration-300 border border-transparent hover:border-gold-200 group transform hover:-translate-y-1">
+                        <div class="h-32 md:h-48 overflow-hidden mb-3 md:mb-6 relative">
+                            <img src="${img}" alt="${name}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="flex justify-between items-baseline mb-2 flex-col md:flex-row">
+                            <h3 class="font-sans font-bold text-sm md:text-xl text-stone-800">${name}</h3>
+                            <span class="text-gold-500 font-bold font-sans italic text-xs md:text-base">${price} ETB</span>
+                        </div>
+                    </div>
+                    `;
+                });
+
+                // Build Category Block
+                mainHtml += `
+                    <div>
+                        <h3 class="font-serif text-3xl text-stone-800 mb-6 border-b-2 border-gold-200 pb-2 inline-block reveal-left">${categoryTitle}</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-8">
+                            ${itemsHtml}
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = mainHtml;
+            
+            // Re-initialize observer for newly generated elements
+            // We use a small timeout to ensure DOM is updated
+            setTimeout(() => {
+                initObserver();
+            }, 100);
+        }
+
+        function setBeverageFilter(key) {
+            currentBevFilter = key;
+            
+            // Update styling for sub-filter buttons
+            document.querySelectorAll('.bev-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-key') === key) {
+                     btn.classList.add('text-gold-600', 'border-b-2', 'border-gold-400', 'font-bold');
+                     btn.classList.remove('text-stone-400', 'border-transparent');
+                } else {
+                     btn.classList.remove('text-gold-600', 'border-b-2', 'border-gold-400', 'font-bold');
+                     btn.classList.add('text-stone-400', 'border-transparent');
+                }
+            });
+
+            generateMenuLists(currentLang);
+        }
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            const elements = document.querySelectorAll('[data-i18n]');
+            
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    if (translations[lang][key].includes('<')) {
+                        el.innerHTML = translations[lang][key];
+                    } else {
+                        el.innerText = translations[lang][key];
+                    }
+                }
+            });
+
+            // Update Placeholders
+            const placeholders = document.querySelectorAll('[data-placeholder]');
+            placeholders.forEach(el => {
+                const key = el.getAttribute('data-placeholder');
+                if(translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+
+            // Toggle active classes on buttons
+            document.getElementById('btn-en').classList.toggle('lang-active', lang === 'en');
+            document.getElementById('btn-am').classList.toggle('lang-active', lang === 'am');
+
+            // Update Font Family
+            if (lang === 'am') {
+                document.body.style.fontFamily = "'Noto Sans Ethiopic', 'Lato', sans-serif";
+            } else {
+                document.body.style.fontFamily = "'Lato', 'Noto Sans Ethiopic', sans-serif";
+            }
+            
+            // Re-render the dynamic lists in the new language
+            generateMenuLists(lang);
+        }
+
+        // Initialize the dynamic lists on load
+        document.addEventListener('DOMContentLoaded', () => {
+            generateMenuLists('en');
+        });
+
+        // --- Existing Interactions (Mobile Menu) ---
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            // Toggle visibility classes
+            menu.classList.toggle('scale-y-0');
+            menu.classList.toggle('opacity-0');
+            menu.classList.toggle('invisible');
+            
+            // Toggle active classes
+            menu.classList.toggle('scale-y-100');
+            menu.classList.toggle('opacity-100');
+            menu.classList.toggle('visible');
+        });
+
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                // Close menu
+                menu.classList.add('scale-y-0', 'opacity-0', 'invisible');
+                menu.classList.remove('scale-y-100', 'opacity-100', 'visible');
+            });
+        });
+
+    </script>
+</body>
+</html>
