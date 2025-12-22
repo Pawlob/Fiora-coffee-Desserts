@@ -3,7 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary Meta Tags -->
     <title>Fiora Coffee and Desserts | Bethel's Sweetest Spot</title>
+    <meta name="title" content="Fiora Coffee and Desserts | Bethel's Sweetest Spot">
+    <meta name="description" content="Fiora Coffee and Desserts in Bethel, Addis Ababa. Experience luxury with our signature Dubai Chocolate Bar, Strawberry Cup, and artisan coffee. Visit us today!">
+    <meta name="keywords" content="Fiora Coffee, Desserts Addis Ababa, Bethel Cafe, Dubai Chocolate Bar Ethiopia, Fiora Desserts, Best Cafe in Addis, Luxury Dessert Spot, Addis Ababa Cafe">
+    <meta name="author" content="Fiora Coffee and Desserts">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fioradesserts.et/">
+    <meta property="og:title" content="Fiora Coffee and Desserts | Bethel's Sweetest Spot">
+    <meta property="og:description" content="Discover Fiora in Bethel, Addis Ababa. Indulge in our famous Dubai Chocolate Bar, artisan coffee, and elegant gold-themed ambience.">
+    <meta property="og:image" content="logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://fioradesserts.et/">
+    <meta property="twitter:title" content="Fiora Coffee and Desserts | Bethel's Sweetest Spot">
+    <meta property="twitter:description" content="Discover Fiora in Bethel, Addis Ababa. Indulge in our famous Dubai Chocolate Bar, artisan coffee, and elegant gold-themed ambience.">
+    <meta property="twitter:image" content="logo.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -385,12 +410,12 @@
                 <div class="w-full lg:w-1/2 relative reveal-left">
                     <div class="absolute -top-4 -left-4 w-full h-full border-2 border-gold-300 z-0 hidden md:block"></div>
                     <div class="relative z-10 overflow-hidden shadow-2xl group">
-                        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2070&auto=format&fit=crop" alt="Interior Aesthetic" class="w-full h-auto object-cover group-hover:scale-105 transition duration-1000 ease-in-out">
+                        <img src="our-story.jpg" alt="Interior Aesthetic" class="w-full h-auto object-cover group-hover:scale-105 transition duration-1000 ease-in-out">
                     </div>
                 </div>
                 <!-- Added reveal-right -->
                 <div class="w-full lg:w-1/2 text-center lg:text-left reveal-right">
-                    <h2 class="font-serif text-5xl text-stone-800 mb-6"><span data-i18n="about_title_1">A Symphony in</span> <span class="text-gold-500" data-i18n="about_title_2">Gold & White</span></h2>
+                    <h2 class="font-serif text-5xl text-stone-800 mb-6"><span data-i18n="about_title_1">A Symphony in</span> <span class="text-gold-500" data-i18n="about_title_2">Black & White</span></h2>
                     <div class="w-16 h-1 bg-gold-400 mx-auto lg:mx-0 mb-8"></div>
                     <p data-i18n="about_text_1" class="text-stone-600 leading-loose mb-6">
                         <strong>Fiora Coffee and Desserts</strong> is the newest addition to the Bethel area, bringing a touch of luxury to your daily coffee run. We specialize in crafting unique dessert experiences that blend international trends with local warmth.
@@ -431,102 +456,17 @@
             </div>
 
             <!-- Menu Filter Tabs -->
-            <div class="flex justify-center gap-4 mb-12 reveal">
-                <button onclick="filterMenu('all')" class="tab-btn active-tab px-6 py-2 border border-gold-400 text-gold-600 uppercase text-xs font-bold tracking-widest hover:bg-gold-400 hover:text-white transition duration-300" id="tab-all">All</button>
-                <button onclick="filterMenu('desserts')" class="tab-btn px-6 py-2 border border-gold-400 text-gold-600 uppercase text-xs font-bold tracking-widest hover:bg-gold-400 hover:text-white transition duration-300" id="tab-desserts">Signature Desserts</button>
-                <button onclick="filterMenu('beverages')" class="tab-btn px-6 py-2 border border-gold-400 text-gold-600 uppercase text-xs font-bold tracking-widest hover:bg-gold-400 hover:text-white transition duration-300" id="tab-beverages">Beverages</button>
+            <div class="flex justify-center gap-2 md:gap-4 mb-12 reveal flex-wrap">
+                <button onclick="filterMenu('all')" class="tab-btn active-tab px-4 md:px-6 py-2 border border-gold-400 text-gold-600 uppercase text-[10px] md:text-xs font-bold tracking-widest hover:bg-gold-400 hover:text-white transition duration-300 mb-2" id="tab-all" data-i18n="sub_all">All</button>
+                <button onclick="filterMenu('desserts')" class="tab-btn px-4 md:px-6 py-2 border border-gold-400 text-gold-600 uppercase text-[10px] md:text-xs font-bold tracking-widest hover:bg-gold-400 hover:text-white transition duration-300 mb-2" id="tab-desserts" data-i18n="sub_desserts">Desserts</button>
+                <button onclick="filterMenu('iced')" class="tab-btn px-4 md:px-6 py-2 border border-gold-400 text-gold-600 uppercase text-[10px] md:text-xs font-bold tracking-widest hover:bg-gold-400 hover:text-white transition duration-300 mb-2" id="tab-iced" data-i18n="sub_regular">Iced Coffee</button>
+                <button onclick="filterMenu('matcha')" class="tab-btn px-4 md:px-6 py-2 border border-gold-400 text-gold-600 uppercase text-[10px] md:text-xs font-bold tracking-widest hover:bg-gold-400 hover:text-white transition duration-300 mb-2" id="tab-matcha" data-i18n="sub_matcha">Matcha</button>
+                <button onclick="filterMenu('extras')" class="tab-btn px-4 md:px-6 py-2 border border-gold-400 text-gold-600 uppercase text-[10px] md:text-xs font-bold tracking-widest hover:bg-gold-400 hover:text-white transition duration-300 mb-2" id="tab-extras" data-i18n="sub_extras">Extras</button>
             </div>
 
-            <!-- Section 1: Visual Grid (Desserts) -->
-            <div id="section-desserts" class="transition-all duration-500 ease-in-out">
-                <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-8 mb-20">
-                    <!-- Item 1 -->
-                    <div class="bg-white p-3 md:p-6 shadow-sm hover:shadow-xl hover:shadow-gold-100/50 transition duration-300 border border-transparent hover:border-gold-200 group transform hover:-translate-y-1">
-                        <div class="h-32 md:h-48 overflow-hidden mb-3 md:mb-6 relative">
-                            <img src="https://images.unsplash.com/photo-1605292356183-a77d0a9c9d1d?q=80&w=1974&auto=format&fit=crop" alt="Fiora Dubai Chocolate Bar" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                            <span data-i18n="badge_new" class="absolute top-2 right-2 md:top-4 md:right-4 bg-white text-gold-600 px-2 py-0.5 md:px-3 md:py-1 text-[10px] md:text-xs font-bold uppercase tracking-widest shadow-sm">Bestseller</span>
-                        </div>
-                        <div class="flex justify-between items-baseline mb-2 flex-col md:flex-row">
-                            <h3 data-i18n="item_1_title" class="font-sans font-bold text-sm md:text-xl text-stone-800">Fiora Dubai Chocolate Bar</h3>
-                            <span data-i18n="item_1_price" class="text-gold-500 font-bold font-sans italic text-xs md:text-base">Ask Price</span>
-                        </div>
-                        <p data-i18n="item_1_desc" class="text-stone-500 text-[10px] md:text-sm leading-relaxed mb-2 md:mb-4">Our signature viral sensation. Rich chocolate filled with creamy pistachio kunafa.</p>
-                    </div>
-
-                    <!-- Item 2 -->
-                    <div class="bg-white p-3 md:p-6 shadow-sm hover:shadow-xl hover:shadow-gold-100/50 transition duration-300 border border-transparent hover:border-gold-200 group transform hover:-translate-y-1">
-                        <div class="h-32 md:h-48 overflow-hidden mb-3 md:mb-6">
-                            <img src="https://images.unsplash.com/photo-1602351447937-745cb720612f?q=80&w=1978&auto=format&fit=crop" alt="Dubai Strawberry Cup" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                        </div>
-                        <div class="flex justify-between items-baseline mb-2 flex-col md:flex-row">
-                            <h3 data-i18n="item_2_title" class="font-sans font-bold text-sm md:text-xl text-stone-800">Dubai Strawberry Cup</h3>
-                            <span data-i18n="item_2_price" class="text-gold-500 font-bold font-sans italic text-xs md:text-base">Ask Price</span>
-                        </div>
-                        <p data-i18n="item_2_desc" class="text-stone-500 text-[10px] md:text-sm leading-relaxed mb-2 md:mb-4">Luscious layers of fresh strawberries, cream, and decadent melted chocolate.</p>
-                    </div>
-
-                    <!-- Item 3 -->
-                    <div class="bg-white p-3 md:p-6 shadow-sm hover:shadow-xl hover:shadow-gold-100/50 transition duration-300 border border-transparent hover:border-gold-200 group transform hover:-translate-y-1">
-                        <div class="h-32 md:h-48 overflow-hidden mb-3 md:mb-6">
-                            <img src="https://images.unsplash.com/photo-1519340333755-56e9c1d04579?q=80&w=2070&auto=format&fit=crop" alt="Cheesecake" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                        </div>
-                        <div class="flex justify-between items-baseline mb-2 flex-col md:flex-row">
-                            <h3 data-i18n="item_3_title" class="font-sans font-bold text-sm md:text-xl text-stone-800">White Chocolate Tart</h3>
-                            <span data-i18n="item_3_price" class="text-gold-500 font-bold font-sans italic text-xs md:text-base">1,000 ETB</span>
-                        </div>
-                        <p data-i18n="item_3_desc" class="text-stone-500 text-[10px] md:text-sm leading-relaxed mb-2 md:mb-4">Crisp buttery pastry, white chocolate mousse, topped with fresh white currants.</p>
-                    </div>
-
-                    <!-- Item 4 -->
-                    <div class="bg-white p-3 md:p-6 shadow-sm hover:shadow-xl hover:shadow-gold-100/50 transition duration-300 border border-transparent hover:border-gold-200 group transform hover:-translate-y-1">
-                        <div class="h-32 md:h-48 overflow-hidden mb-3 md:mb-6">
-                            <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?q=80&w=1974&auto=format&fit=crop" alt="Pancakes" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                        </div>
-                        <div class="flex justify-between items-baseline mb-2 flex-col md:flex-row">
-                            <h3 data-i18n="item_4_title" class="font-sans font-bold text-sm md:text-xl text-stone-800">Honey Gold Stack</h3>
-                            <span data-i18n="item_4_price" class="text-gold-500 font-bold font-sans italic text-xs md:text-base">1,600 ETB</span>
-                        </div>
-                        <p data-i18n="item_4_desc" class="text-stone-500 text-[10px] md:text-sm leading-relaxed mb-2 md:mb-4">Fluffy soufflé pancakes, honeycomb butter, drizzled with amber maple syrup.</p>
-                    </div>
-
-                    <!-- Item 5 -->
-                    <div class="bg-white p-3 md:p-6 shadow-sm hover:shadow-xl hover:shadow-gold-100/50 transition duration-300 border border-transparent hover:border-gold-200 group transform hover:-translate-y-1">
-                        <div class="h-32 md:h-48 overflow-hidden mb-3 md:mb-6">
-                            <img src="https://images.unsplash.com/photo-1548848221-0c2e497ed557?q=80&w=2070&auto=format&fit=crop" alt="Eclairs" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                        </div>
-                        <div class="flex justify-between items-baseline mb-2 flex-col md:flex-row">
-                            <h3 data-i18n="item_5_title" class="font-sans font-bold text-sm md:text-xl text-stone-800">Hazelnut Éclair</h3>
-                            <span data-i18n="item_5_price" class="text-gold-500 font-bold font-sans italic text-xs md:text-base">900 ETB</span>
-                        </div>
-                        <p data-i18n="item_5_desc" class="text-stone-500 text-[10px] md:text-sm leading-relaxed mb-2 md:mb-4">Choux pastry filled with praline cream, glazed in gold dust.</p>
-                    </div>
-
-                    <!-- Item 6 -->
-                    <div class="bg-white p-3 md:p-6 shadow-sm hover:shadow-xl hover:shadow-gold-100/50 transition duration-300 border border-transparent hover:border-gold-200 group transform hover:-translate-y-1">
-                        <div class="h-32 md:h-48 overflow-hidden mb-3 md:mb-6">
-                            <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=1974&auto=format&fit=crop" alt="Champagne" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                        </div>
-                        <div class="flex justify-between items-baseline mb-2 flex-col md:flex-row">
-                            <h3 data-i18n="item_6_title" class="font-sans font-bold text-sm md:text-xl text-stone-800">Bubbly & Sweet</h3>
-                            <span data-i18n="item_6_price" class="text-gold-500 font-bold font-sans italic text-xs md:text-base">2,200 ETB</span>
-                        </div>
-                        <p data-i18n="item_6_desc" class="text-stone-500 text-[10px] md:text-sm leading-relaxed mb-2 md:mb-4">A glass of prosecco served with a trio of our signature white chocolate truffles.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section 2: Beverages and Extras List -->
-            <div id="section-beverages" class="transition-all duration-500 ease-in-out reveal">
-                 <div class="text-center mb-8">
-                    <span data-i18n="beverage_subtitle" class="text-gold-600 uppercase tracking-widest text-xs font-bold">Coffee & Dessert</span>
-                    <h2 data-i18n="beverage_title" class="font-serif text-5xl mt-3 text-stone-800">Beverages & Extras</h2>
-                    <div class="w-24 h-px bg-gold-400 mx-auto mt-6"></div>
-                </div>
-
-                <!-- Container for Dynamic Beverage Cards -->
-                <div id="beverage-container" class="space-y-16">
-                    <!-- Content will be injected by JS -->
-                </div>
+            <!-- Dynamic Menu Container -->
+            <div id="menu-container" class="transition-all duration-500 ease-in-out min-h-[400px]">
+                <!-- Content will be injected by JS -->
             </div>
             
             <p data-i18n="price_note" class="text-center text-xs text-stone-500 italic mt-12 reveal">
@@ -542,35 +482,51 @@
             <!-- Carousel Track -->
             <div id="carousel-track" class="flex transition-transform duration-700 ease-in-out h-full">
                 <!-- Slide 1 -->
-                <div class="min-w-full h-full relative cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=2136&auto=format&fit=crop')">
-                    <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=2136&auto=format&fit=crop" class="w-full h-full object-cover" alt="Detail">
+                <div class="min-w-full h-full relative cursor-pointer" onclick="openLightbox('photo_4_2025-12-22_16-16-24.jpg')">
+                    <img src="photo_4_2025-12-22_16-16-24.jpg" class="w-full h-full object-cover" alt="Sweet Indulgence">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60"></div>
                     <div class="absolute bottom-10 left-10 text-white opacity-0 group-hover:opacity-100 transition duration-500 transform translate-y-4 group-hover:translate-y-0">
-                        <p class="font-serif text-3xl italic">Exquisite Details</p>
+                        <p class="font-serif text-3xl italic">Sweet Indulgence</p>
                     </div>
                 </div>
                 <!-- Slide 2 -->
-                <div class="min-w-full h-full relative cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1974&auto=format&fit=crop')">
-                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover" alt="Cake">
+                <div class="min-w-full h-full relative cursor-pointer" onclick="openLightbox('photo_2_2025-12-22_16-16-24.jpg')">
+                    <img src="photo_2_2025-12-22_16-16-24.jpg" class="w-full h-full object-cover" alt="Elegant Interior">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60"></div>
                     <div class="absolute bottom-10 left-10 text-white opacity-0 group-hover:opacity-100 transition duration-500 transform translate-y-4 group-hover:translate-y-0">
-                        <p class="font-serif text-3xl italic">Signature Cakes</p>
+                        <p class="font-serif text-3xl italic">Elegant Interior</p>
                     </div>
                 </div>
                 <!-- Slide 3 -->
-                <div class="min-w-full h-full relative cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1587314168485-3236d6710814?q=80&w=1978&auto=format&fit=crop')">
-                    <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?q=80&w=1978&auto=format&fit=crop" class="w-full h-full object-cover" alt="Interior">
+                <div class="min-w-full h-full relative cursor-pointer" onclick="openLightbox('photo_5_2025-12-22_16-16-24.jpg')">
+                    <img src="photo_5_2025-12-22_16-16-24.jpg" class="w-full h-full object-cover" alt="Reflective Beauty">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60"></div>
                     <div class="absolute bottom-10 left-10 text-white opacity-0 group-hover:opacity-100 transition duration-500 transform translate-y-4 group-hover:translate-y-0">
-                        <p class="font-serif text-3xl italic">Elegant Ambience</p>
+                        <p class="font-serif text-3xl italic">Reflective Beauty</p>
                     </div>
                 </div>
                 <!-- Slide 4 -->
-                <div class="min-w-full h-full relative cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1621303837174-89787a7d4729?q=80&w=1936&auto=format&fit=crop')">
-                    <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?q=80&w=1936&auto=format&fit=crop" class="w-full h-full object-cover" alt="Detail">
+                <div class="min-w-full h-full relative cursor-pointer" onclick="openLightbox('photo_6_2025-12-22_16-16-24.jpg')">
+                    <img src="photo_6_2025-12-22_16-16-24.jpg" class="w-full h-full object-cover" alt="Cozy Seating">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60"></div>
                     <div class="absolute bottom-10 left-10 text-white opacity-0 group-hover:opacity-100 transition duration-500 transform translate-y-4 group-hover:translate-y-0">
-                        <p class="font-serif text-3xl italic">Culinary Art</p>
+                        <p class="font-serif text-3xl italic">Cozy Seating</p>
+                    </div>
+                </div>
+                <!-- Slide 5 -->
+                <div class="min-w-full h-full relative cursor-pointer" onclick="openLightbox('photo_3_2025-12-22_16-16-24.jpg')">
+                    <img src="photo_3_2025-12-22_16-16-24.jpg" class="w-full h-full object-cover" alt="Signature Treats">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60"></div>
+                    <div class="absolute bottom-10 left-10 text-white opacity-0 group-hover:opacity-100 transition duration-500 transform translate-y-4 group-hover:translate-y-0">
+                        <p class="font-serif text-3xl italic">Signature Treats</p>
+                    </div>
+                </div>
+                <!-- Slide 6 -->
+                <div class="min-w-full h-full relative cursor-pointer" onclick="openLightbox('photo_7_2025-12-22_16-16-24.jpg')">
+                    <img src="photo_7_2025-12-22_16-16-24.jpg" class="w-full h-full object-cover" alt="City View">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60"></div>
+                    <div class="absolute bottom-10 left-10 text-white opacity-0 group-hover:opacity-100 transition duration-500 transform translate-y-4 group-hover:translate-y-0">
+                        <p class="font-serif text-3xl italic">City View</p>
                     </div>
                 </div>
             </div>
@@ -589,6 +545,8 @@
                 <button onclick="goToSlide(1)" class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all duration-300"></button>
                 <button onclick="goToSlide(2)" class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all duration-300"></button>
                 <button onclick="goToSlide(3)" class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all duration-300"></button>
+                <button onclick="goToSlide(4)" class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all duration-300"></button>
+                <button onclick="goToSlide(5)" class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all duration-300"></button>
             </div>
         </div>
     </section>
@@ -811,51 +769,19 @@
 
         // --- Menu Filter Logic ---
         function filterMenu(category) {
+            currentCategory = category;
+            
             // Update Buttons
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active-tab', 'bg-gold-400', 'text-white'));
             const activeBtn = document.getElementById('tab-' + category);
-            activeBtn.classList.add('active-tab', 'bg-gold-400', 'text-white'); // Ensure active styles are applied
+            if(activeBtn) activeBtn.classList.add('active-tab', 'bg-gold-400', 'text-white');
             
-            const secDesserts = document.getElementById('section-desserts');
-            const secBeverages = document.getElementById('section-beverages');
-
-            if (category === 'all') {
-                secDesserts.style.display = 'block';
-                secBeverages.style.display = 'block';
-                setTimeout(() => {
-                    secDesserts.style.opacity = '1';
-                    secDesserts.style.transform = 'translateY(0)';
-                    secBeverages.style.opacity = '1';
-                    secBeverages.style.transform = 'translateY(0)';
-                }, 50);
-            } else if (category === 'desserts') {
-                secBeverages.style.opacity = '0';
-                secBeverages.style.transform = 'translateY(20px)';
-                setTimeout(() => {
-                    secBeverages.style.display = 'none';
-                    secDesserts.style.display = 'block';
-                    setTimeout(() => {
-                        secDesserts.style.opacity = '1';
-                        secDesserts.style.transform = 'translateY(0)';
-                    }, 50);
-                }, 300);
-            } else if (category === 'beverages') {
-                secDesserts.style.opacity = '0';
-                secDesserts.style.transform = 'translateY(20px)';
-                setTimeout(() => {
-                    secDesserts.style.display = 'none';
-                    secBeverages.style.display = 'block';
-                    setTimeout(() => {
-                        secBeverages.style.opacity = '1';
-                        secBeverages.style.transform = 'translateY(0)';
-                    }, 50);
-                }, 300);
-            }
+            renderMenu();
         }
 
         // --- Carousel Logic ---
         let currentSlide = 0;
-        const totalSlides = 4;
+        const totalSlides = 6;
         let slideInterval;
 
         function updateCarousel() {
@@ -904,185 +830,271 @@
             startSlideShow();
         }
 
-        // Initialize Carousel
-        document.addEventListener('DOMContentLoaded', () => {
-            generateMenuLists('en');
-            updateCarousel(); // Set initial state
-            startSlideShow(); // Start auto-play
-        });
+        let currentLang = 'en';
+        let currentCategory = 'all';
+        const itemsPerPage = 10;
 
-        // --- Localization Logic (Existing) ---
-        // Data for Drinks and Extras
-        const beverages = {
-            iced_regular: {
-                title_en: "Iced Drink / Regulars",
-                title_am: "ቀዝቃዛ መጠጦች / መደበኛ",
+        // --- Menu Data ---
+        const menuData = {
+            desserts: {
+                title_en: "Signature Desserts",
+                title_am: "ልዩ ጣፋጮች",
                 items: [
-                    { id: "drk_iced_coffee", en: "Iced Coffee", am: "አይስ ቡና", price: "165", img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=1974&auto=format&fit=crop" },
-                    { id: "drk_iced_latte_crm", en: "Ice Latte with Ice Creme", am: "አይስ ላቴ ከ አይስ ክሬም ጋር", price: "360", img: "https://images.unsplash.com/photo-1553909489-cd47e3321179?q=80&w=1974&auto=format&fit=crop" },
-                    { id: "drk_iced_latte", en: "Ice Latte", am: "አይስ ላቴ", price: "189", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=2069&auto=format&fit=crop" },
-                    { id: "drk_water_half", en: "Half Liter Water", am: "ግማሽ ሊትር ውሃ", price: "48", img: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?q=80&w=1978&auto=format&fit=crop" },
-                    { id: "drk_water_one", en: "One Liter Water", am: "አንድ ሊትር ውሃ", price: "71", img: "https://images.unsplash.com/photo-1564419320461-6870880221ad?q=80&w=1974&auto=format&fit=crop" },
-                    { id: "drk_sparkling", en: "Sparkling Mineral Water", am: "ጋዝ ያለው ውሃ", price: "83", img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=2070&auto=format&fit=crop" },
-                    { id: "drk_iced_tea", en: "Iced Tea", am: "አይስ ሻይ", price: "152", img: "https://images.unsplash.com/photo-1499638673689-79a0b5115d87?q=80&w=1964&auto=format&fit=crop" },
-                    { id: "drk_iced_mocha", en: "Ice Mocha", am: "አይስ ሞካ", price: "270", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=1974&auto=format&fit=crop" },
-                    { id: "drk_iced_caramel", en: "Ice Caramel Latte", am: "አይስ ካራሜል ላቴ", price: "270", img: "https://images.unsplash.com/photo-1571328003758-4a392125193b?q=80&w=1974&auto=format&fit=crop" },
-                    { id: "drk_iced_vanilla", en: "Ice Vanilla Latte", am: "አይስ ቫኒላ ላቴ", price: "270", img: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?q=80&w=2028&auto=format&fit=crop" }
+                    { id: "dst_dubai_bar", en: "Fiora Dubai Chocolate Bar", am: "ፊዮራ ዱባይ ቸኮሌት ባር", price: "Ask Price", desc_en: "Our signature viral sensation. Rich chocolate filled with creamy pistachio kunafa.", desc_am: "የእኛ ፊርማ የሆነው ቫይራል ቸኮሌት። በፒስታቺዮ ኩናፋ የተሞላ ወፍራም ቸኮሌት።", img: "https://images.unsplash.com/photo-1605292356183-a77d0a9c9d1d?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "dst_dubai_cup", en: "Dubai Strawberry Cup", am: "ዱባይ ስትሮውበሪ ካፕ", price: "Ask Price", desc_en: "Luscious layers of fresh strawberries, cream, and decadent melted chocolate.", desc_am: "ትኩስ ስትሮውበሪ፣ ክሬም እና የቸኮሌት ሙስ ንብርብሮች።", img: "https://images.unsplash.com/photo-1602351447937-745cb720612f?q=80&w=1978&auto=format&fit=crop" },
+                    { id: "dst_tart", en: "White Chocolate Tart", am: "የነጭ ቸኮሌት ታርት", price: "1,000 ETB", desc_en: "Crisp buttery pastry, white chocolate mousse, topped with fresh white currants.", desc_am: "የሚሰባበር ቅቤ ኬክ፣ ነጭ ቸኮሌት ሙስ፣ በነጭ ከረንት የተሸፈነ።", img: "https://images.unsplash.com/photo-1519340333755-56e9c1d04579?q=80&w=2070&auto=format&fit=crop" },
+                    { id: "dst_pancakes", en: "Honey Gold Stack", am: "የማር ወርቅ ፓንኬክ", price: "1,600 ETB", desc_en: "Fluffy soufflé pancakes, honeycomb butter, drizzled with amber maple syrup.", desc_am: "ለስላሳ ፓንኬኮች፣ የማር ቅቤ፣ በአምበር ሜፕል ሲሮፕ የፈሰሰበት።", img: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "dst_eclair", en: "Hazelnut Éclair", am: "ሄዘልናት ኤክሌር", price: "900 ETB", desc_en: "Choux pastry filled with praline cream, glazed in gold dust.", desc_am: "በፕራሊን ክሬም የተሞላ ሹ ፓስትሪ፣ በወርቅ ብናኝ የተለበጠ።", img: "https://images.unsplash.com/photo-1548848221-0c2e497ed557?q=80&w=2070&auto=format&fit=crop" },
+                    { id: "dst_bubbly", en: "Bubbly & Sweet", am: "ሻምፓኝ እና ጣፋጭ", price: "2,200 ETB", desc_en: "A glass of prosecco served with a trio of our signature white chocolate truffles.", desc_am: "አንድ ብርጭቆ ፕሮሴኮ ከሶስት የፊርማ ነጭ ቸኮሌት ትራፍሎቻችን ጋር።", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=1974&auto=format&fit=crop" }
                 ]
             },
-            iced_special: {
-                title_en: "Iced Drink / Specials",
-                title_am: "ቀዝቃዛ መጠጦች / ልዩ",
+            iced: {
+                title_en: "Iced Coffee",
+                title_am: "ቀዝቃዛ ቡና",
                 items: [
-                    { id: "drk_affogato", en: "Affogato", am: "አፎጋቶ", price: "247", img: "https://images.unsplash.com/photo-1594261623838-8869188e7349?q=80&w=1974&auto=format&fit=crop" },
-                    { id: "drk_oreo_frap", en: "Oreo Frappuccino", am: "ኦሪዮ ፍራፑቺኖ", price: "436", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=1974&auto=format&fit=crop" },
-                    { id: "drk_caramel_frap", en: "Caramel Frappuccino", am: "ካራሜል ፍራፑቺኖ", price: "386", img: "https://images.unsplash.com/photo-1624641663989-4e785501d51c?q=80&w=1934&auto=format&fit=crop" },
-                    { id: "drk_milkshake", en: "Milkshake", am: "ሚልክ ሼክ", price: "358", img: "https://images.unsplash.com/photo-1579954115567-dff2eeb6fdeb?q=80&w=2070&auto=format&fit=crop" },
-                    { id: "drk_freakshake", en: "Freakshake", am: "ፍሪክ ሼክ", price: "746", img: "https://images.unsplash.com/photo-1577805947697-89e18249d767?q=80&w=1996&auto=format&fit=crop" },
-                    { id: "drk_vanilla_frap", en: "Vanilla Frappuccino", am: "ቫኒላ ፍራፑቺኖ", price: "380", img: "https://images.unsplash.com/photo-1589715511210-67504f74d08b?q=80&w=1974&auto=format&fit=crop" }
+                    { id: "drk_iced_coffee", en: "Iced Coffee", am: "አይስ ቡና", price: "165 ETB", desc_en: "Classic chilled coffee.", desc_am: "ቀዝቃዛ ቡና", img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "drk_iced_latte_crm", en: "Ice Latte with Ice Creme", am: "አይስ ላቴ ከ አይስ ክሬም ጋር", price: "360 ETB", desc_en: "Rich latte topped with vanilla ice cream.", desc_am: "ላቴ ከቫኒላ አይስ ክሬም ጋር", img: "https://images.unsplash.com/photo-1553909489-cd47e3321179?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "drk_iced_latte", en: "Ice Latte", am: "አይስ ላቴ", price: "189 ETB", desc_en: "Espresso with cold milk and ice.", desc_am: "ኤስፕሬሶ ከቀዝቃዛ ወተት ጋር", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=2069&auto=format&fit=crop" },
+                    { id: "drk_iced_mocha", en: "Ice Mocha", am: "አይስ ሞካ", price: "270 ETB", desc_en: "Espresso, chocolate, milk and ice.", desc_am: "ኤስፕሬሶ፣ ቸኮሌት እና ወተት", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "drk_affogato", en: "Affogato", am: "አፎጋቶ", price: "247 ETB", desc_en: "Hot espresso poured over vanilla ice cream.", desc_am: "ትኩስ ኤስፕሬሶ በቫኒላ አይስ ክሬም ላይ", img: "https://images.unsplash.com/photo-1594261623838-8869188e7349?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "drk_oreo_frap", en: "Oreo Frappuccino", am: "ኦሪዮ ፍራፑቺኖ", price: "436 ETB", desc_en: "Blended coffee with Oreo cookies.", desc_am: "የተፈጨ ቡና ከኦሪዮ ጋር", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=1974&auto=format&fit=crop" }
                 ]
             },
             matcha: {
-                title_en: "Matcha Drinks",
-                title_am: "ማቻ መጠጦች",
+                title_en: "Matcha",
+                title_am: "ማቻ",
                 items: [
-                    { id: "drk_matcha_macch", en: "Matcha Macchiato", am: "ማቻ ማኪያቶ", price: "231", img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?q=80&w=2071&auto=format&fit=crop" },
-                    { id: "drk_hot_matcha", en: "Hot Matcha Latte", am: "ትኩስ ማቻ ላቴ", price: "305", img: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=2070&auto=format&fit=crop" },
-                    { id: "drk_matcha_oat", en: "Matcha Oat Latte", am: "ማቻ ኦት ላቴ", price: "383", img: "https://images.unsplash.com/photo-1626079633800-45738622c4f4?q=80&w=2070&auto=format&fit=crop" },
-                    { id: "drk_matcha_caramel", en: "Matcha Caramel Latte", am: "ማቻ ካራሜል ላቴ", price: "383", img: "https://images.unsplash.com/photo-1596449802099-270830722c32?q=80&w=2070&auto=format&fit=crop" },
-                    { id: "drk_matcha_ice", en: "Matcha Ice Latte", am: "ማቻ አይስ ላቴ", price: "367", img: "https://images.unsplash.com/photo-1577626388484-934338575a7e?q=80&w=1974&auto=format&fit=crop" },
-                    { id: "drk_matcha_affogato", en: "Matcha Affogato", am: "ማቻ አፎጋቶ", price: "398", img: "https://images.unsplash.com/photo-1583226993132-720da5d61081?q=80&w=1974&auto=format&fit=crop" }
+                    { id: "drk_matcha_macch", en: "Matcha Macchiato", am: "ማቻ ማኪያቶ", price: "231 ETB", desc_en: "Layered matcha green tea and milk.", desc_am: "ማቻ ሻይ እና ወተት", img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?q=80&w=2071&auto=format&fit=crop" },
+                    { id: "drk_hot_matcha", en: "Hot Matcha Latte", am: "ትኩስ ማቻ ላቴ", price: "305 ETB", desc_en: "Steamed milk with premium matcha.", desc_am: "ትኩስ ወተት ከማቻ ጋር", img: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=2070&auto=format&fit=crop" },
+                    { id: "drk_matcha_ice", en: "Matcha Ice Latte", am: "ማቻ አይስ ላቴ", price: "367 ETB", desc_en: "Cold matcha with milk and ice.", desc_am: "ቀዝቃዛ ማቻ ከወተት ጋር", img: "https://images.unsplash.com/photo-1577626388484-934338575a7e?q=80&w=1974&auto=format&fit=crop" }
                 ]
             },
             extras: {
                 title_en: "Extras",
                 title_am: "ሌሎች",
                 items: [
-                    { id: "ext_cone", en: "Ice Creme Cone", am: "አይስ ክሬም ኮን", price: "100", img: "https://images.unsplash.com/photo-1580915411954-282cb1b0d780?q=80&w=1974&auto=format&fit=crop" },
-                    { id: "ext_cup", en: "Ice Creme Cup", am: "አይስ ክሬም ኩባያ", price: "40", img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=1976&auto=format&fit=crop" },
-                    { id: "ext_juice_cup", en: "Takeaway Juice Cup", am: "የጁስ መያዣ (ይዞ ለመሄድ)", price: "47", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1974&auto=format&fit=crop" },
-                    { id: "ext_donut_box", en: "Takeaway Donut Box", am: "የዶናት ሳጥን", price: "76", img: "https://images.unsplash.com/photo-1533089862017-5614ec42e716?q=80&w=2070&auto=format&fit=crop" },
-                    { id: "ext_cookie_box", en: "Takeaway Cookie Box", am: "የኩኪ ሳጥን", price: "40", img: "https://images.unsplash.com/photo-1499636138143-bd630f5cf388?q=80&w=2070&auto=format&fit=crop" },
-                    { id: "ext_hot_cup", en: "Takeaway Hot Cup", am: "የሞቅ መጠጥ መያዣ", price: "47", img: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?q=80&w=1974&auto=format&fit=crop" },
-                    { id: "ext_honey", en: "Extra Honey", am: "ተጨማሪ ማር", price: "90", img: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?q=80&w=2080&auto=format&fit=crop" }
+                    { id: "ext_cone", en: "Ice Creme Cone", am: "አይስ ክሬም ኮን", price: "100 ETB", desc_en: "Crispy waffle cone.", desc_am: "አይስ ክሬም ኮን", img: "https://images.unsplash.com/photo-1580915411954-282cb1b0d780?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "ext_cup", en: "Ice Creme Cup", am: "አይስ ክሬም ኩባያ", price: "40 ETB", desc_en: "Serving cup.", desc_am: "መያዣ ኩባያ", img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=1976&auto=format&fit=crop" },
+                    { id: "ext_donut_box", en: "Takeaway Donut Box", am: "የዶናት ሳጥን", price: "76 ETB", desc_en: "Box for donuts.", desc_am: "የዶናት መያዣ", img: "https://images.unsplash.com/photo-1533089862017-5614ec42e716?q=80&w=2070&auto=format&fit=crop" }
                 ]
             }
         };
 
-        let currentLang = 'en';
-        let currentBevFilter = 'all';
+        const translations = {
+            en: {
+                nav_home: "Home",
+                nav_story: "Our Story",
+                nav_menu: "Menu",
+                nav_gallery: "Gallery",
+                nav_reserve: "Location",
+                hero_welcome: "Welcome to",
+                hero_subtitle: "Where artistry meets indulgence. Experience the golden standard of confectionary in an atmosphere of pure elegance right here in Addis.",
+                btn_view_menu: "View Menu",
+                btn_book_table: "Visit Us",
+                about_title_1: "A Symphony in",
+                about_title_2: "Black & White",
+                about_text_1: "Recognized by our iconic golden signage shimmering against a pristine white façade, <strong>The Dessert Bar</strong> is more than a bakery—it is a destination in the heart of Addis Ababa. We believe that dessert is the ultimate luxury.",
+                about_text_2: "Our interiors reflect our philosophy: clean, modern lines represented by crisp whites, accented with the warmth and opulence of gold finishes. Every pastry is crafted not just for taste, but as a piece of edible art.",
+                feature_artisan: "Artisan",
+                feature_pairings: "Pairings",
+                feature_luxury: "Luxury",
+                menu_subtitle: "Curated Selections",
+                menu_title: "The Signature Collection",
+                badge_new: "New",
+                item_1_title: "24k Gold Macarons",
+                item_1_price: "1,200 ETB",
+                item_1_desc: "Vanilla bean ganache infused with champagne, finished with edible gold leaf.",
+                item_2_title: "The Golden Tiramisu",
+                item_2_price: "1,400 ETB",
+                item_2_desc: "Classic espresso-soaked ladyfingers, mascarpone cream, dusted with gold cocoa.",
+                item_3_title: "White Chocolate Tart",
+                item_3_price: "1,000 ETB",
+                item_3_desc: "Crisp buttery pastry, white chocolate mousse, topped with fresh white currants.",
+                item_4_title: "Honey Gold Stack",
+                item_4_price: "1,600 ETB",
+                item_4_desc: "Fluffy soufflé pancakes, honeycomb butter, drizzled with amber maple syrup.",
+                item_5_title: "Hazelnut Éclair",
+                item_5_price: "900 ETB",
+                item_5_desc: "Choux pastry filled with praline cream, glazed in gold dust.",
+                item_6_title: "Bubbly & Sweet",
+                item_6_price: "2,200 ETB",
+                item_6_desc: "A glass of prosecco served with a trio of our signature white chocolate truffles.",
+                download_pdf: "Download Full Menu (PDF)",
+                contact_subtitle: "Location & Reservations",
+                contact_title: "Visit Our Lounge",
+                contact_desc: "Experience our golden ambience in person. We are located in the heart of the city.",
+                label_address: "Address",
+                val_address: "Ground Floor, Addis Ville Hotel Apartment, Atlas road, Addis Ababa 1000.<br>Near Azzeman Hotel.",
+                label_hours: "Hours",
+                val_hours: "Tue - Sun: 11:00 AM - 10:00 PM<br>Mon: Closed",
+                label_contact: "Contact",
+                label_services: "Service Options",
+                val_services: "Offers dine-in, takeout, and delivery services.",
+                form_name: "Name",
+                form_date: "Date",
+                form_guests: "Guests",
+                form_message: "Message",
+                form_submit: "Request Reservation",
+                beverage_subtitle: "Coffee & Dessert",
+                beverage_title: "Beverages & Extras",
+                price_note: "All Prices Include 15% VAT and 5% Service Charge",
+                sub_all: "All",
+                sub_regular: "Iced Regulars",
+                sub_special: "Iced Specials",
+                sub_matcha: "Matcha",
+                sub_extras: "Extras",
+                sub_desserts: "Signature Desserts"
+            },
+            am: {
+                nav_home: "መነሻ",
+                nav_story: "ታሪካችን",
+                nav_menu: "ሜኑ",
+                nav_gallery: "ጋለሪ",
+                nav_reserve: "ቦታ",
+                hero_welcome: "እንኳን በደህና መጡ",
+                hero_subtitle: "ጥበብ እና ጣፋጭነት የሚገናኙበት። እዚህ አዲስ አበባ ውስጥ በንጹህ ውበት ድባብ ውስጥ ወርቃማውን የጣፋጭ ደረጃ ይለማመዱ።",
+                btn_view_menu: "ሜኑ ይመልከቱ",
+                btn_book_table: "ይጎብኙን",
+                about_title_1: "ህብረ ዜማ በ",
+                about_title_2: "ጥቁር እና ነጭ",
+                about_text_1: "በሚያብረቀርቅ ወርቃማ ምልክታችን እና በነጭ ህንጻችን የሚታወቀው፣ <strong>ዘ ዴዘርት ባር</strong> ከመጋገሪያ ቤት በላይ ነው - በአዲስ አበባ እምብርት የሚገኝ መዳረሻ ነው። ጣፋጭ ምግብ የመጨረሻው ቅንጦት እንደሆነ እናምናለን።",
+                about_text_2: "የውስጥ ክፍላችን ፍልስፍናችንን ያንፀባርቃል፡ በንጹህ ነጭ የተወከሉ ዘመናዊ መስመሮች፣ በወርቅ ቅብ ሞቀት የታጀቡ። እያንዳንዱ ኬክ የተዘጋጀው ለጣዕም ብቻ ሳይሆን እንደ ስነ-ጥበብ ስራ ነው።",
+                feature_artisan: "አርቲዛን",
+                feature_pairings: "ጥምር",
+                feature_luxury: "ቅንጦት",
+                menu_subtitle: "የተመረጡ",
+                menu_title: "ልዩ ስብስቦች",
+                badge_new: "አዲስ",
+                item_1_title: "24k ወርቅ ማካሮንስ",
+                item_1_price: "1,200 ብር",
+                item_1_desc: "በሻምፓኝ የለሰለሰ ቫኒላ፣ በሚበላ የወርቅ ቅጠል የተጠናቀቀ።",
+                item_2_title: "ወርቃማ ቲራሚሱ",
+                item_2_price: "1,400 ብር",
+                item_2_desc: "በኤስፕሬሶ የተነከረ ሌዲፊንገር፣ ማስካርፖን ክሬም፣ በወርቅ ኮኮዋ የተነሰነሰ።",
+                item_3_title: "የነጭ ቸኮሌት ታርት",
+                item_3_price: "1,000 ብር",
+                item_3_desc: "የሚሰባበር ቅቤ ኬክ፣ ነጭ ቸኮሌት ሙስ፣ በነጭ ከረንት የተሸፈነ።",
+                item_4_title: "የማር ወርቅ ፓንኬክ",
+                item_4_price: "1,600 ብር",
+                item_4_desc: "ለስላሳ ፓንኬኮች፣ የማር ቅቤ፣ በአምበር ሜፕል ሲሮፕ የፈሰሰበት።",
+                item_5_title: "ሄዘልናት ኤክሌር",
+                item_5_price: "900 ብር",
+                item_5_desc: "በፕራሊን ክሬም የተሞላ ሹ ፓስትሪ፣ በወርቅ ብናኝ የተለበጠ።",
+                item_6_title: "ሻምፓኝ እና ጣፋጭ",
+                item_6_price: "2,200 ብር",
+                item_6_desc: "አንድ ብርጭቆ ፕሮሴኮ ከሶስት የፊርማ ነጭ ቸኮሌት ትራፍሎቻችን ጋር።",
+                download_pdf: "ሙሉ ሜኑ ያውርዱ (PDF)",
+                contact_subtitle: "ቦታ እና ቦታ ማስያዝ",
+                contact_title: "ይጎብኙን",
+                contact_desc: "ወርቃማውን ድባባችንን በአካል ይለማመዱ። የምንገኘው በከተማው መሃል ነው።",
+                label_address: "አድራሻ",
+                val_address: "ምድር ቤት፣ አዲስ ቪል ሆቴል አፓርትመንት፣ አትላስ መንገድ፣ አዲስ አበባ።<br>ከአዜማን ሆቴል አጠገብ።",
+                label_hours: "ሰዓታት",
+                val_hours: "ማክሰኞ - እሁድ: 11:00 ጠዋት - 4:00 ማታ<br>ሰኞ: ዝግ ነው",
+                label_contact: "እውቂያ",
+                label_services: "አገልግሎቶች",
+                val_services: "በቦታው መመገብ፣ ይዞ መሄድ እና ማድረስ አገልግሎት እንሰጣለን።",
+                form_name: "ስም",
+                form_date: "ቀን",
+                form_guests: "እንግዶች",
+                form_message: "መልእክት",
+                form_submit: "ቦታ ለማስያዝ ይጠይቁ",
+                beverage_subtitle: "ቡና እና ጣፋጭ",
+                beverage_title: "መጠጦች እና ሌሎች",
+                price_note: "ሁሉም ዋጋዎች 15% ቫት እና 5% የአገልግሎት ክፍያን ያካትታሉ",
+                sub_all: "ሁሉም",
+                sub_regular: "መደበኛ",
+                sub_special: "ልዩ",
+                sub_matcha: "ማቻ",
+                sub_extras: "ሌሎች",
+                sub_desserts: "ልዩ ጣፋጮች"
+            }
+        };
 
-        function generateMenuLists(lang) {
-            const container = document.getElementById('beverage-container');
-            let mainHtml = '';
-
-            // Loop through each beverage category
-            for (const key in beverages) {
-                // Filter logic
-                if (currentBevFilter !== 'all' && key !== currentBevFilter) continue;
-
-                const category = beverages[key];
-                const categoryTitle = lang === 'am' ? category.title_am : category.title_en;
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                let html = '';
+                let itemsToRender = [];
                 
-                // Build Grid Items
+                // Collect items based on category
+                if (currentCategory === 'all') {
+                    // Flatten all items from all categories into one list
+                    for (const key in menuData) {
+                        itemsToRender = itemsToRender.concat(menuData[key].items);
+                    }
+                } else {
+                    // Specific category
+                    if (menuData[currentCategory]) {
+                        itemsToRender = menuData[currentCategory].items;
+                    }
+                }
+
+                const totalItems = itemsToRender.length;
+                let displayItems = itemsToRender;
+                
+                // Display Limit Logic
+                if (totalItems > itemsPerPage) {
+                    displayItems = itemsToRender.slice(0, itemsPerPage);
+                }
+                
                 let itemsHtml = '';
-                category.items.forEach(item => {
-                    const name = lang === 'am' ? item.am : item.en;
-                    const price = item.price;
-                    const img = item.img;
+                displayItems.forEach(item => {
+                    const name = currentLang === 'am' ? item.am : item.en;
+                    const desc = currentLang === 'am' ? (item.desc_am || item.desc_en) : item.desc_en;
                     
                     itemsHtml += `
                     <div class="bg-white p-3 md:p-6 shadow-sm hover:shadow-xl hover:shadow-gold-100/50 transition duration-300 border border-transparent hover:border-gold-200 group transform hover:-translate-y-1">
-                        <div class="h-32 md:h-48 overflow-hidden mb-3 md:mb-6 relative">
-                            <img src="${img}" alt="${name}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="h-32 md:h-48 mb-3 md:mb-6 relative bg-cream border border-gold-100 flex items-center justify-center overflow-hidden">
+                            <span class="font-serif text-2xl md:text-3xl text-gold-400 text-center px-4 transform group-hover:scale-110 transition duration-500">${name}</span>
                         </div>
                         <div class="flex justify-between items-baseline mb-2 flex-col md:flex-row">
                             <h3 class="font-sans font-bold text-sm md:text-xl text-stone-800">${name}</h3>
-                            <span class="text-gold-500 font-bold font-sans italic text-xs md:text-base">${price} ETB</span>
+                            <span class="text-gold-500 font-bold font-sans italic text-xs md:text-base">${item.price}</span>
                         </div>
+                        <p class="text-stone-500 text-[10px] md:text-sm leading-relaxed mb-2 md:mb-4">${desc}</p>
                     </div>
                     `;
                 });
 
-                // Build Category Block
-                mainHtml += `
-                    <div>
-                        <h3 class="font-serif text-3xl text-stone-800 mb-6 border-b-2 border-gold-200 pb-2 inline-block reveal-left">${categoryTitle}</h3>
+                // Single Grid Container for all items
+                html = `
+                    <div class="mb-12">
                         <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-8">
                             ${itemsHtml}
                         </div>
                     </div>
                 `;
-            }
 
-            container.innerHTML = mainHtml;
-            
-            // Re-initialize observer for newly generated elements
-            // We use a small timeout to ensure DOM is updated
-            setTimeout(() => {
+                // Append "Load More" Button logic if needed (simplified here)
+                if (totalItems > itemsPerPage) {
+                    html += `
+                        <div class="flex justify-center items-center mt-8 pt-4 border-t border-gold-100 reveal-scale">
+                            <button class="px-8 py-3 bg-stone-800 text-gold-400 font-bold uppercase tracking-widest text-xs hover:bg-gold-500 hover:text-white transition duration-300 shadow-lg">
+                                View Full Menu
+                            </button>
+                        </div>
+                    `;
+                }
+                
+                container.innerHTML = html;
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+                
+                // Re-init observer for animations
                 initObserver();
-            }, 100);
+                
+            }, 300);
         }
 
-        function setBeverageFilter(key) {
-            currentBevFilter = key;
-            
-            // Update styling for sub-filter buttons
-            document.querySelectorAll('.bev-filter-btn').forEach(btn => {
-                if (btn.getAttribute('data-key') === key) {
-                     btn.classList.add('text-gold-600', 'border-b-2', 'border-gold-400', 'font-bold');
-                     btn.classList.remove('text-stone-400', 'border-transparent');
-                } else {
-                     btn.classList.remove('text-gold-600', 'border-b-2', 'border-gold-400', 'font-bold');
-                     btn.classList.add('text-stone-400', 'border-transparent');
-                }
-            });
-
-            generateMenuLists(currentLang);
-        }
-
-        function switchLanguage(lang) {
-            currentLang = lang;
-            const elements = document.querySelectorAll('[data-i18n]');
-            
-            elements.forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[lang][key]) {
-                    if (translations[lang][key].includes('<')) {
-                        el.innerHTML = translations[lang][key];
-                    } else {
-                        el.innerText = translations[lang][key];
-                    }
-                }
-            });
-
-            // Update Placeholders
-            const placeholders = document.querySelectorAll('[data-placeholder]');
-            placeholders.forEach(el => {
-                const key = el.getAttribute('data-placeholder');
-                if(translations[lang][key]) {
-                    el.placeholder = translations[lang][key];
-                }
-            });
-
-            // Toggle active classes on buttons
-            document.getElementById('btn-en').classList.toggle('lang-active', lang === 'en');
-            document.getElementById('btn-am').classList.toggle('lang-active', lang === 'am');
-
-            // Update Font Family
-            if (lang === 'am') {
-                document.body.style.fontFamily = "'Noto Sans Ethiopic', 'Lato', sans-serif";
-            } else {
-                document.body.style.fontFamily = "'Lato', 'Noto Sans Ethiopic', sans-serif";
-            }
-            
-            // Re-render the dynamic lists in the new language
-            generateMenuLists(lang);
-        }
-
-        // Initialize the dynamic lists on load
+        // --- Translations ---
         document.addEventListener('DOMContentLoaded', () => {
-            generateMenuLists('en');
+            renderMenu();
+            updateCarousel();
+            startSlideShow();
         });
 
         // --- Existing Interactions (Mobile Menu) ---
