@@ -866,7 +866,10 @@
                 items: [
                     { id: "drk_matcha_macch", en: "Matcha Macchiato", am: "ማቻ ማኪያቶ", price: "231 ETB", desc_en: "Layered matcha green tea and milk.", desc_am: "ማቻ ሻይ እና ወተት", img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?q=80&w=2071&auto=format&fit=crop" },
                     { id: "drk_hot_matcha", en: "Hot Matcha Latte", am: "ትኩስ ማቻ ላቴ", price: "305 ETB", desc_en: "Steamed milk with premium matcha.", desc_am: "ትኩስ ወተት ከማቻ ጋር", img: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=2070&auto=format&fit=crop" },
-                    { id: "drk_matcha_ice", en: "Matcha Ice Latte", am: "ማቻ አይስ ላቴ", price: "367 ETB", desc_en: "Cold matcha with milk and ice.", desc_am: "ቀዝቃዛ ማቻ ከወተት ጋር", img: "https://images.unsplash.com/photo-1577626388484-934338575a7e?q=80&w=1974&auto=format&fit=crop" }
+                    { id: "drk_matcha_oat", en: "Matcha Oat Latte", am: "ማቻ ኦት ላቴ", price: "383 ETB", desc: "Matcha with oat milk.", img: "https://images.unsplash.com/photo-1626079633800-45738622c4f4?q=80&w=2070&auto=format&fit=crop" },
+                    { id: "drk_matcha_caramel", en: "Matcha Caramel Latte", am: "ማቻ ካራሜል ላቴ", price: "383 ETB", desc: "Sweetened with caramel.", img: "https://images.unsplash.com/photo-1596449802099-270830722c32?q=80&w=2070&auto=format&fit=crop" },
+                    { id: "drk_matcha_ice", en: "Matcha Ice Latte", am: "ማቻ አይስ ላቴ", price: "367 ETB", desc: "Cold matcha with milk and ice.", desc_am: "ቀዝቃዛ ማቻ ከወተት ጋር", img: "https://images.unsplash.com/photo-1577626388484-934338575a7e?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "drk_matcha_affogato", en: "Matcha Affogato", am: "ማቻ አፎጋቶ", price: "398 ETB", desc: "Matcha poured over ice cream.", img: "https://images.unsplash.com/photo-1583226993132-720da5d61081?q=80&w=1974&auto=format&fit=crop" }
                 ]
             },
             extras: {
@@ -875,7 +878,11 @@
                 items: [
                     { id: "ext_cone", en: "Ice Creme Cone", am: "አይስ ክሬም ኮን", price: "100 ETB", desc_en: "Crispy waffle cone.", desc_am: "አይስ ክሬም ኮን", img: "https://images.unsplash.com/photo-1580915411954-282cb1b0d780?q=80&w=1974&auto=format&fit=crop" },
                     { id: "ext_cup", en: "Ice Creme Cup", am: "አይስ ክሬም ኩባያ", price: "40 ETB", desc_en: "Serving cup.", desc_am: "መያዣ ኩባያ", img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=1976&auto=format&fit=crop" },
-                    { id: "ext_donut_box", en: "Takeaway Donut Box", am: "የዶናት ሳጥን", price: "76 ETB", desc_en: "Box for donuts.", desc_am: "የዶናት መያዣ", img: "https://images.unsplash.com/photo-1533089862017-5614ec42e716?q=80&w=2070&auto=format&fit=crop" }
+                    { id: "ext_juice_cup", en: "Takeaway Juice Cup", am: "የጁስ መያዣ (ይዞ ለመሄድ)", price: "47 ETB", desc_en: "Cup for juices.", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "ext_donut_box", en: "Takeaway Donut Box", am: "የዶናት ሳጥን", price: "76 ETB", desc_en: "Box for donuts.", desc_am: "የዶናት መያዣ", img: "https://images.unsplash.com/photo-1533089862017-5614ec42e716?q=80&w=2070&auto=format&fit=crop" },
+                    { id: "ext_cookie_box", en: "Takeaway Cookie Box", am: "የኩኪ ሳጥን", price: "40 ETB", desc_en: "Box for cookies.", desc_am: "የኩኪ ሳጥን", img: "https://images.unsplash.com/photo-1499636138143-bd630f5cf388?q=80&w=2070&auto=format&fit=crop" },
+                    { id: "ext_hot_cup", en: "Takeaway Hot Cup", am: "የሞቅ መጠጥ መያዣ", price: "47 ETB", desc_en: "Cup for hot drinks.", img: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?q=80&w=1974&auto=format&fit=crop" },
+                    { id: "ext_honey", en: "Extra Honey", am: "ተጨማሪ ማር", price: "90 ETB", desc_en: "Pure organic honey.", img: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?q=80&w=2080&auto=format&fit=crop" }
                 ]
             }
         };
@@ -943,7 +950,8 @@
                 sub_special: "Iced Specials",
                 sub_matcha: "Matcha",
                 sub_extras: "Extras",
-                sub_desserts: "Signature Desserts"
+                sub_desserts: "Signature Desserts",
+                btn_full_menu: "View Full Menu" // Ensure this key exists
             },
             am: {
                 nav_home: "መነሻ",
@@ -1007,7 +1015,8 @@
                 sub_special: "ልዩ",
                 sub_matcha: "ማቻ",
                 sub_extras: "ሌሎች",
-                sub_desserts: "ልዩ ጣፋጮች"
+                sub_desserts: "ልዩ ጣፋጮች",
+                btn_full_menu: "ሙሉ ሜኑ ይመልከቱ" // Amharic translation for view full menu
             }
         };
 
