@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Menu | Fiora Coffee and Desserts</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@300;400;500;600;700&family=Noto+Serif+Ethiopic:wght@400;700&family=Noto+Sans+Ethiopic:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            100: '#F9F1D8',
+                            300: '#EEDC9A',
+                            400: '#D4AF37', 
+                            500: '#C5A028',
+                            600: '#A3831D',
+                            900: '#5C4809',
+                        },
+                        cream: '#FAFAF5',
+                        stone: {
+                            800: '#1a1a1a',
+                            900: '#000000',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Quicksand', 'Noto Sans Ethiopic', 'sans-serif'],
+                        serif: ['Great Vibes', 'Noto Serif Ethiopic', 'cursive'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'scroll': 'scroll 40s linear infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        scroll: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAFAF5;
+            color: #000000;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FAFAF5; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+
+        /* Animation Utilities */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        /* Active State for Sub Filters */
+        .sub-filter-btn.active-sub {
+            background-color: #D4AF37;
+            color: #ffffff;
+            border-color: #D4AF37;
+        }
+        
+        /* Active State for Main Filters */
+        .main-filter-btn.active-main {
+            background-color: #000000;
+            color: #D4AF37;
+            border-color: #000000;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Header for Full Menu -->
+    <div class="bg-black/95 backdrop-blur-md shadow-sm border-b border-gold-900 sticky top-0 z-50 p-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="flex flex-col items-center justify-center leading-none text-gold-600 transition hover:scale-105">
+                    <img src="logo.png" alt="Fiora" class="h-10 w-auto object-contain">
+                </a>
+                <div class="w-px h-8 bg-gold-600 mx-2"></div>
+                <h1 class="font-serif text-2xl md:text-3xl text-white">Full Menu</h1>
+            </div>
+            <!-- Link points back to index.html -->
+            <a href="index.html" class="text-stone-400 text-xs md:text-sm p-2 hover:text-gold-600 transition uppercase tracking-widest font-bold flex items-center">
+                <i class="fas fa-arrow-left mr-2"></i>Back to Home
+            </a>
+        </div>
+    </div>
+    
+    <!-- Menu Content -->
+    <div class="flex-grow max-w-6xl mx-auto p-4 md:p-8 w-full">
+        <div class="text-center mt-4 mb-8">
+            <span class="text-gold-500 uppercase tracking-[0.3em] text-xs font-bold block mb-2">Curated Selections</span>
+            <h2 class="font-serif text-4xl md:text-5xl text-stone-800">Our Complete Offerings</h2>
+            <div class="w-16 h-1 bg-gold-400 mx-auto mt-4"></div>
+        </div>
+        
+        <!-- MAIN FILTERS -->
+        <div class="flex justify-center gap-4 md:gap-8 mb-6 border-b border-gold-100 pb-6 flex-wrap">
+            <button onclick="setMainType('dessert')" id="main-btn-dessert" class="main-filter-btn px-6 md:px-8 py-3 text-lg md:text-xl font-sans font-bold tracking-widest border-2 border-transparent text-stone-500 transition duration-300 rounded-sm hover:text-gold-600 uppercase">
+                <i class="fas fa-birthday-cake mr-2"></i>Desserts
+            </button>
+            <div class="w-px bg-gold-200 h-10 self-center hidden md:block"></div>
+            <button onclick="setMainType('drink')" id="main-btn-drink" class="main-filter-btn px-6 md:px-8 py-3 text-lg md:text-xl font-sans font-bold tracking-widest border-2 border-transparent text-stone-500 transition duration-300 rounded-sm hover:text-gold-600 uppercase">
+                <i class="fas fa-coffee mr-2"></i>Beverages
+            </button>
+            <div class="w-px bg-gold-200 h-10 self-center hidden md:block"></div>
+            <button onclick="setMainType('extra')" id="main-btn-extra" class="main-filter-btn px-6 md:px-8 py-3 text-lg md:text-xl font-sans font-bold tracking-widest border-2 border-transparent text-stone-500 transition duration-300 rounded-sm hover:text-gold-600 uppercase">
+                <i class="fas fa-plus-circle mr-2"></i>Extras
+            </button>
+        </div>
+
+        <!-- SUB FILTERS (Dynamic) -->
+        <div id="sub-filters-container" class="flex flex-wrap justify-center gap-2 md:gap-4 mb-10 min-h-[50px]">
+            <!-- Injected by JS -->
+        </div>
+
+        <!-- Grid Layout for Cards -->
+        <div id="full-menu-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+            <!-- Content will be generated here -->
+        </div>
+
+        <!-- Pagination Controls -->
+        <div id="pagination-controls" class="flex justify-center mt-12 space-x-2">
+            <!-- Pagination buttons will be injected here -->
+        </div>
+    </div>
+
+    <!-- Community Feedback Section (Infinite Slider) -->
+    <section class="bg-white py-16 border-t border-gold-100 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 relative z-10 mb-10">
+            <div class="text-center reveal active">
+                <span class="text-gold-500 uppercase tracking-[0.2em] text-xs font-bold">Reviews</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-stone-800 mt-2">Guest Experiences</h2>
+            </div>
+        </div>
+
+        <!-- Slider Container -->
+        <div class="relative w-full">
+            <!-- Gradient Masks -->
+            <div class="absolute inset-y-0 left-0 w-16 md:w-32 bg-gradient-to-r from-white to-transparent z-20 pointer-events-none"></div>
+            <div class="absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l from-white to-transparent z-20 pointer-events-none"></div>
+
+            <!-- Track (2 sets of cards for infinite loop) -->
+            <div class="flex w-max animate-scroll hover:[animation-play-state:paused] py-4">
+                
+                <!-- Set 1 -->
+                <div class="flex gap-6 px-3">
+                    <!-- Card 1 -->
+                    <div class="w-[300px] md:w-[350px] bg-cream p-6 border border-gold-100 relative hover:-translate-y-1 transition duration-300 flex-shrink-0 shadow-sm">
+                        <div class="absolute -top-3 left-6 text-gold-200 text-5xl font-serif">"</div>
+                        <p class="text-stone-600 mb-4 italic relative z-10 text-sm leading-relaxed pt-2">The Fiora Dubai Chocolate Bar is an absolute masterpiece. The pistachio filling is creamy perfection!</p>
+                        <div class="flex items-center mt-auto border-t border-gold-100 pt-3">
+                            <div class="w-8 h-8 bg-stone-800 text-gold-400 rounded-full flex items-center justify-center font-bold mr-3 font-serif text-xs">S</div>
+                            <div>
+                                <h4 class="font-bold text-stone-800 text-xs uppercase tracking-wide">Sara T.</h4>
+                                <div class="text-gold-500 text-[10px] mt-0.5"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="w-[300px] md:w-[350px] bg-cream p-6 border border-gold-100 relative hover:-translate-y-1 transition duration-300 flex-shrink-0 shadow-sm">
+                        <div class="absolute -top-3 left-6 text-gold-200 text-5xl font-serif">"</div>
+                        <p class="text-stone-600 mb-4 italic relative z-10 text-sm leading-relaxed pt-2">Best Matcha in Bethel! The layered Matcha Macchiato is not just a drink, it's art.</p>
+                        <div class="flex items-center mt-auto border-t border-gold-100 pt-3">
+                            <div class="w-8 h-8 bg-stone-800 text-gold-400 rounded-full flex items-center justify-center font-bold mr-3 font-serif text-xs">D</div>
+                            <div>
+                                <h4 class="font-bold text-stone-800 text-xs uppercase tracking-wide">Dawit M.</h4>
+                                <div class="text-gold-500 text-[10px] mt-0.5"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="w-[300px] md:w-[350px] bg-cream p-6 border border-gold-100 relative hover:-translate-y-1 transition duration-300 flex-shrink-0 shadow-sm">
+                        <div class="absolute -top-3 left-6 text-gold-200 text-5xl font-serif">"</div>
+                        <p class="text-stone-600 mb-4 italic relative z-10 text-sm leading-relaxed pt-2">The ambiance is stunning. Gold and white details make every photo look amazing. Loved the Strawberry Cup!</p>
+                        <div class="flex items-center mt-auto border-t border-gold-100 pt-3">
+                            <div class="w-8 h-8 bg-stone-800 text-gold-400 rounded-full flex items-center justify-center font-bold mr-3 font-serif text-xs">H</div>
+                            <div>
+                                <h4 class="font-bold text-stone-800 text-xs uppercase tracking-wide">Helen B.</h4>
+                                <div class="text-gold-500 text-[10px] mt-0.5"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Set 2 (Duplicate for Infinite Scroll) -->
+                <div class="flex gap-6 px-3">
+                    <!-- Card 1 Copy -->
+                    <div class="w-[300px] md:w-[350px] bg-cream p-6 border border-gold-100 relative hover:-translate-y-1 transition duration-300 flex-shrink-0 shadow-sm">
+                        <div class="absolute -top-3 left-6 text-gold-200 text-5xl font-serif">"</div>
+                        <p class="text-stone-600 mb-4 italic relative z-10 text-sm leading-relaxed pt-2">The Fiora Dubai Chocolate Bar is an absolute masterpiece. The pistachio filling is creamy perfection!</p>
+                        <div class="flex items-center mt-auto border-t border-gold-100 pt-3">
+                            <div class="w-8 h-8 bg-stone-800 text-gold-400 rounded-full flex items-center justify-center font-bold mr-3 font-serif text-xs">S</div>
+                            <div>
+                                <h4 class="font-bold text-stone-800 text-xs uppercase tracking-wide">Sara T.</h4>
+                                <div class="text-gold-500 text-[10px] mt-0.5"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 Copy -->
+                    <div class="w-[300px] md:w-[350px] bg-cream p-6 border border-gold-100 relative hover:-translate-y-1 transition duration-300 flex-shrink-0 shadow-sm">
+                        <div class="absolute -top-3 left-6 text-gold-200 text-5xl font-serif">"</div>
+                        <p class="text-stone-600 mb-4 italic relative z-10 text-sm leading-relaxed pt-2">Best Matcha in Bethel! The layered Matcha Macchiato is not just a drink, it's art.</p>
+                        <div class="flex items-center mt-auto border-t border-gold-100 pt-3">
+                            <div class="w-8 h-8 bg-stone-800 text-gold-400 rounded-full flex items-center justify-center font-bold mr-3 font-serif text-xs">D</div>
+                            <div>
+                                <h4 class="font-bold text-stone-800 text-xs uppercase tracking-wide">Dawit M.</h4>
+                                <div class="text-gold-500 text-[10px] mt-0.5"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 Copy -->
+                    <div class="w-[300px] md:w-[350px] bg-cream p-6 border border-gold-100 relative hover:-translate-y-1 transition duration-300 flex-shrink-0 shadow-sm">
+                        <div class="absolute -top-3 left-6 text-gold-200 text-5xl font-serif">"</div>
+                        <p class="text-stone-600 mb-4 italic relative z-10 text-sm leading-relaxed pt-2">The ambiance is stunning. Gold and white details make every photo look amazing. Loved the Strawberry Cup!</p>
+                        <div class="flex items-center mt-auto border-t border-gold-100 pt-3">
+                            <div class="w-8 h-8 bg-stone-800 text-gold-400 rounded-full flex items-center justify-center font-bold mr-3 font-serif text-xs">H</div>
+                            <div>
+                                <h4 class="font-bold text-stone-800 text-xs uppercase tracking-wide">Helen B.</h4>
+                                <div class="text-gold-500 text-[10px] mt-0.5"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-gold-900 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex justify-center mb-6">
+                <img src="logo.png" alt="Fiora" class="h-16 w-auto object-contain">
+            </div>
+            <p class="text-stone-500 text-xs tracking-widest uppercase">
+                &copy; 2025 Fiora Coffee and Desserts. Addis Ababa.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Fiora Menu Data
+        const menuItems = [
+            // --- DESSERTS ---
+            { id: "dst_dubai_bar", type: 'dessert', category: 'signature', title: "Fiora Dubai Chocolate Bar", price: "Ask Price", desc: "Our signature viral sensation. Rich chocolate filled with creamy pistachio kunafa.", img: "https://images.unsplash.com/photo-1605292356183-a77d0a9c9d1d?q=80&w=1974&auto=format&fit=crop" },
+            { id: "dst_dubai_cup", type: 'dessert', category: 'signature', title: "Dubai Strawberry Cup", price: "Ask Price", desc: "Luscious layers of fresh strawberries, cream, and decadent melted chocolate.", img: "https://images.unsplash.com/photo-1602351447937-745cb720612f?q=80&w=1978&auto=format&fit=crop" },
+            { id: "dst_tart", type: 'dessert', category: 'pastry', title: "White Chocolate Tart", price: "1,000 ETB", desc: "Crisp buttery pastry, white chocolate mousse, topped with fresh white currants.", img: "https://images.unsplash.com/photo-1519340333755-56e9c1d04579?q=80&w=2070&auto=format&fit=crop" },
+            { id: "dst_pancakes", type: 'dessert', category: 'pastry', title: "Honey Gold Stack", price: "1,600 ETB", desc: "Fluffy soufflé pancakes, honeycomb butter, drizzled with amber maple syrup.", img: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?q=80&w=1974&auto=format&fit=crop" },
+            { id: "dst_eclair", type: 'dessert', category: 'pastry', title: "Hazelnut Éclair", price: "900 ETB", desc: "Choux pastry filled with praline cream, glazed in gold dust.", img: "https://images.unsplash.com/photo-1548848221-0c2e497ed557?q=80&w=2070&auto=format&fit=crop" },
+            { id: "dst_bubbly", type: 'dessert', category: 'signature', title: "Bubbly & Sweet", price: "2,200 ETB", desc: "A glass of prosecco served with a trio of our signature white chocolate truffles.", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=1974&auto=format&fit=crop" },
+
+            // --- BEVERAGES ---
+            { id: "drk_iced_coffee", type: 'drink', category: 'iced', title: "Iced Coffee", price: "165 ETB", desc: "Classic chilled coffee.", img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=1974&auto=format&fit=crop" },
+            { id: "drk_iced_latte_crm", type: 'drink', category: 'iced', title: "Ice Latte w/ Ice Cream", price: "360 ETB", desc: "Rich latte topped with vanilla ice cream.", img: "https://images.unsplash.com/photo-1553909489-cd47e3321179?q=80&w=1974&auto=format&fit=crop" },
+            { id: "drk_iced_latte", type: 'drink', category: 'iced', title: "Ice Latte", price: "189 ETB", desc: "Espresso with cold milk and ice.", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=2069&auto=format&fit=crop" },
+            { id: "drk_iced_mocha", type: 'drink', category: 'iced', title: "Ice Mocha", price: "270 ETB", desc: "Espresso, chocolate, milk and ice.", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=1974&auto=format&fit=crop" },
+            { id: "drk_affogato", type: 'drink', category: 'iced', title: "Affogato", price: "247 ETB", desc: "Hot espresso poured over vanilla ice cream.", img: "https://images.unsplash.com/photo-1594261623838-8869188e7349?q=80&w=1974&auto=format&fit=crop" },
+            { id: "drk_oreo_frap", type: 'drink', category: 'iced', title: "Oreo Frappuccino", price: "436 ETB", desc: "Blended coffee with Oreo cookies.", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=1974&auto=format&fit=crop" },
+            { id: "drk_matcha_macch", type: 'drink', category: 'matcha', title: "Matcha Macchiato", price: "231 ETB", desc: "Layered matcha green tea and milk.", img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?q=80&w=2071&auto=format&fit=crop" },
+            { id: "drk_hot_matcha", type: 'drink', category: 'matcha', title: "Hot Matcha Latte", price: "305 ETB", desc: "Steamed milk with premium matcha.", img: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=2070&auto=format&fit=crop" },
+            { id: "drk_matcha_oat", type: 'drink', category: 'matcha', title: "Matcha Oat Latte", price: "383 ETB", desc: "Matcha with oat milk.", img: "https://images.unsplash.com/photo-1626079633800-45738622c4f4?q=80&w=2070&auto=format&fit=crop" },
+            { id: "drk_matcha_caramel", type: 'drink', category: 'matcha', title: "Matcha Caramel Latte", price: "383 ETB", desc: "Sweetened with caramel.", img: "https://images.unsplash.com/photo-1596449802099-270830722c32?q=80&w=2070&auto=format&fit=crop" },
+            { id: "drk_matcha_ice", type: 'drink', category: 'matcha', title: "Matcha Ice Latte", price: "367 ETB", desc: "Cold matcha with milk and ice.", img: "https://images.unsplash.com/photo-1577626388484-934338575a7e?q=80&w=1974&auto=format&fit=crop" },
+            { id: "drk_matcha_affogato", type: 'drink', category: 'matcha', title: "Matcha Affogato", price: "398 ETB", desc: "Matcha poured over ice cream.", img: "https://images.unsplash.com/photo-1583226993132-720da5d61081?q=80&w=1974&auto=format&fit=crop" },
+
+            // --- EXTRAS ---
+            { id: "ext_cone", type: 'extra', category: 'misc', title: "Ice Creme Cone", price: "100 ETB", desc: "Crispy waffle cone.", img: "https://images.unsplash.com/photo-1580915411954-282cb1b0d780?q=80&w=1974&auto=format&fit=crop" },
+            { id: "ext_cup", type: 'extra', category: 'misc', title: "Ice Creme Cup", price: "40 ETB", desc: "Serving cup.", img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=1976&auto=format&fit=crop" },
+            { id: "ext_juice_cup", type: 'extra', category: 'misc', title: "Takeaway Juice Cup", price: "47 ETB", desc: "Cup for juices.", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1974&auto=format&fit=crop" },
+            { id: "ext_donut_box", type: 'extra', category: 'misc', title: "Takeaway Donut Box", price: "76 ETB", desc: "Box for donuts.", img: "https://images.unsplash.com/photo-1533089862017-5614ec42e716?q=80&w=2070&auto=format&fit=crop" },
+            { id: "ext_cookie_box", type: 'extra', category: 'misc', title: "Takeaway Cookie Box", price: "40 ETB", desc: "Box for cookies.", img: "https://images.unsplash.com/photo-1499636138143-bd630f5cf388?q=80&w=2070&auto=format&fit=crop" },
+            { id: "ext_hot_cup", type: 'extra', category: 'misc', title: "Takeaway Hot Cup", price: "47 ETB", desc: "Cup for hot drinks.", img: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?q=80&w=1974&auto=format&fit=crop" },
+            { id: "ext_honey", type: 'extra', category: 'misc', title: "Extra Honey", price: "90 ETB", desc: "Pure organic honey.", img: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?q=80&w=2080&auto=format&fit=crop" }
+        ];
+        
+        // Filter Definitions
+        const subCategories = {
+            dessert: [
+                { id: 'all_dessert', label: 'All Desserts' },
+                { id: 'signature', label: 'Signatures' },
+                { id: 'pastry', label: 'Pastries' }
+            ],
+            drink: [
+                { id: 'all_drink', label: 'All Drinks' },
+                { id: 'iced', label: 'Iced Coffee' },
+                { id: 'matcha', label: 'Matcha' }
+            ],
+            extra: [
+                { id: 'all_extra', label: 'All Extras' }
+            ]
+        };
+
+        let currentPage = 1;
+        const itemsPerPage = 9; 
+        
+        // State
+        let currentMainType = 'dessert'; // Default
+        let currentSubCategory = 'all_dessert';
+        
+        // 1. Set Main Type
+        function setMainType(type) {
+            currentMainType = type;
+            // Set default sub-category for this type
+            currentSubCategory = 'all_' + type;
+            currentPage = 1;
+            
+            updateMainFilterUI();
+            renderSubFilters();
+            renderMenu();
+        }
+
+        // 2. Render Sub Filter Buttons
+        function renderSubFilters() {
+            const container = document.getElementById('sub-filters-container');
+            const filters = subCategories[currentMainType];
+            
+            if (filters.length > 1) {
+                container.innerHTML = filters.map(filter => `
+                    <button 
+                        onclick="setSubCategory('${filter.id}')" 
+                        id="btn-${filter.id}"
+                        class="sub-filter-btn px-4 py-2 md:px-6 md:py-3 border border-gold-400 text-gold-600 uppercase text-[10px] md:text-xs font-bold tracking-widest hover:bg-gold-400 hover:text-white transition duration-300 rounded-sm"
+                    >
+                        ${filter.label}
+                    </button>
+                `).join('');
+            } else {
+                container.innerHTML = ''; // No sub-filters if only 1 option
+            }
+            
+            updateSubFilterUI();
+        }
+
+        // 3. Set Sub Category
+        function setSubCategory(category) {
+            currentSubCategory = category;
+            currentPage = 1;
+            updateSubFilterUI();
+            renderMenu();
+        }
+
+        // UI Updates
+        function updateMainFilterUI() {
+            document.querySelectorAll('.main-filter-btn').forEach(btn => btn.classList.remove('active-main', 'bg-black', 'text-gold-400'));
+            const activeBtn = document.getElementById(`main-btn-${currentMainType}`);
+            activeBtn.classList.add('active-main');
+        }
+
+        function updateSubFilterUI() {
+            document.querySelectorAll('.sub-filter-btn').forEach(btn => btn.classList.remove('active-sub'));
+            const activeBtn = document.getElementById(`btn-${currentSubCategory}`);
+            if(activeBtn) activeBtn.classList.add('active-sub');
+        }
+
+        // Pagination
+        function changePage(page) {
+            currentPage = page;
+            renderMenu();
+            document.getElementById('full-menu-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Render Cards
+        function renderMenu() {
+            const grid = document.getElementById('full-menu-grid');
+            const pagination = document.getElementById('pagination-controls');
+
+            // Filter Logic
+            const filteredItems = menuItems.filter(item => {
+                // Must match main type first
+                if (item.type !== currentMainType) return false;
+                
+                // If "All..." is selected, show all of that type
+                if (currentSubCategory.startsWith('all_')) return true;
+                
+                // Otherwise match specific category
+                return item.category === currentSubCategory;
+            });
+
+            // Pagination Logic
+            const totalPages = Math.ceil(filteredItems.length / itemsPerPage);
+            if (currentPage > totalPages) currentPage = 1;
+            
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedItems = filteredItems.slice(startIndex, endIndex);
+
+            // Generate HTML
+            if (paginatedItems.length === 0) {
+                grid.innerHTML = '<p class="col-span-full text-center text-stone-400 py-10">No items found.</p>';
+            } else {
+                grid.innerHTML = paginatedItems.map(item => `
+                    <div class="bg-white group hover:shadow-2xl hover:shadow-gold-100/50 transition duration-500 rounded-sm overflow-hidden border border-gold-100 flex flex-col h-full animate-fade-in">
+                        <div class="h-48 mb-3 relative bg-cream border-b border-gold-100 flex items-center justify-center overflow-hidden">
+                            <img src="${item.img}" alt="${item.title}" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-40 transition duration-500">
+                            <span class="font-serif text-2xl md:text-3xl text-gold-400 text-center px-4 transform group-hover:scale-110 transition duration-500 relative z-10">${item.title}</span>
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-gold-600 font-bold font-sans text-base md:text-lg whitespace-nowrap">${item.price}</span>
+                            </div>
+                            <p class="text-stone-500 text-xs md:text-sm leading-relaxed mb-4 flex-grow font-sans">${item.desc}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Render Pagination
+            if (totalPages > 1) {
+                let paginationHtml = '';
+                
+                paginationHtml += `
+                    <button 
+                        onclick="changePage(${currentPage - 1})" 
+                        ${currentPage === 1 ? 'disabled class="px-3 py-1 md:px-4 md:py-2 bg-stone-100 text-stone-300 cursor-not-allowed rounded-sm"' : 'class="px-3 py-1 md:px-4 md:py-2 bg-black text-gold-400 hover:bg-gold-500 hover:text-white transition rounded-sm"'}
+                    >
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                `;
+
+                for (let i = 1; i <= totalPages; i++) {
+                    if (i === currentPage) {
+                        paginationHtml += `<button class="px-3 py-1 md:px-4 md:py-2 bg-gold-400 text-white font-bold rounded-sm shadow-md">${i}</button>`;
+                    } else {
+                        paginationHtml += `<button onclick="changePage(${i})" class="px-3 py-1 md:px-4 md:py-2 bg-white border border-gold-100 text-stone-600 hover:bg-gold-50 transition rounded-sm">${i}</button>`;
+                    }
+                }
+
+                paginationHtml += `
+                    <button 
+                        onclick="changePage(${currentPage + 1})" 
+                        ${currentPage === totalPages ? 'disabled class="px-3 py-1 md:px-4 md:py-2 bg-stone-100 text-stone-300 cursor-not-allowed rounded-sm"' : 'class="px-3 py-1 md:px-4 md:py-2 bg-black text-gold-400 hover:bg-gold-500 hover:text-white transition rounded-sm"'}
+                    >
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                `;
+                
+                pagination.innerHTML = paginationHtml;
+            } else {
+                pagination.innerHTML = '';
+            }
+            
+            initObserver();
+        }
+
+        // Global Intersection Observer variable
+        let globalObserver = null;
+        
+        function initObserver() {
+            if (globalObserver) globalObserver.disconnect();
+
+            const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+            globalObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            reveals.forEach(element => globalObserver.observe(element));
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            setMainType('dessert');
+            initObserver();
+        });
+    </script>
+</body>
+</html>
