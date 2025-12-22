@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth overflow-x-hidden">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1019,6 +1019,7 @@
             setTimeout(() => {
                 let html = '';
                 let itemsToRender = [];
+                let categoryTitle = ''; // Defined categoryTitle here
                 
                 // Collect items based on category
                 if (currentCategory === 'all') {
@@ -1026,10 +1027,14 @@
                     for (const key in menuData) {
                         itemsToRender = itemsToRender.concat(menuData[key].items);
                     }
+                    // Set categoryTitle for 'all' case
+                    categoryTitle = currentLang === 'am' ? 'ሁሉም' : 'All Menu';
                 } else {
                     // Specific category
                     if (menuData[currentCategory]) {
                         itemsToRender = menuData[currentCategory].items;
+                        // Set categoryTitle for specific category
+                        categoryTitle = currentLang === 'am' ? menuData[currentCategory].title_am : menuData[currentCategory].title_en;
                     }
                 }
 
@@ -1044,12 +1049,14 @@
                 let itemsHtml = '';
                 displayItems.forEach(item => {
                     const name = currentLang === 'am' ? item.am : item.en;
+                    // Fix: Handle description fallback correctly if language key is missing
                     const desc = currentLang === 'am' ? (item.desc_am || item.desc_en) : item.desc_en;
                     
                     itemsHtml += `
                     <div class="bg-white p-3 md:p-6 shadow-sm hover:shadow-xl hover:shadow-gold-100/50 transition duration-300 border border-transparent hover:border-gold-200 group transform hover:-translate-y-1">
                         <div class="h-32 md:h-48 mb-3 md:mb-6 relative bg-cream border border-gold-100 flex items-center justify-center overflow-hidden">
-                            <span class="font-serif text-2xl md:text-3xl text-gold-400 text-center px-4 transform group-hover:scale-110 transition duration-500">${name}</span>
+                            <img src="${item.img}" alt="${name}" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-40 transition duration-500">
+                            <span class="font-serif text-2xl md:text-3xl text-gold-400 text-center px-4 transform group-hover:scale-110 transition duration-500 relative z-10">${name}</span>
                         </div>
                         <div class="flex justify-between items-baseline mb-2 flex-col md:flex-row">
                             <h3 class="font-sans font-bold text-sm md:text-xl text-stone-800">${name}</h3>
@@ -1063,19 +1070,22 @@
                 // Single Grid Container for all items
                 html = `
                     <div class="mb-12">
+                        <h3 class="font-serif text-3xl text-stone-800 mb-6 border-b-2 border-gold-200 pb-2 inline-block reveal-left">${categoryTitle}</h3>
                         <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-8">
                             ${itemsHtml}
                         </div>
                     </div>
                 `;
 
-                // Append "Load More" Button logic if needed (simplified here)
+                // Append "View Full Menu" Button if there are more items
                 if (totalItems > itemsPerPage) {
+                    const btnText = translations[currentLang].btn_full_menu || "View Full Menu";
+                    
                     html += `
                         <div class="flex justify-center items-center mt-8 pt-4 border-t border-gold-100 reveal-scale">
-                            <button class="px-8 py-3 bg-stone-800 text-gold-400 font-bold uppercase tracking-widest text-xs hover:bg-gold-500 hover:text-white transition duration-300 shadow-lg">
-                                View Full Menu
-                            </button>
+                            <a href="full_menu.html" class="px-8 py-3 bg-stone-800 text-gold-400 font-bold uppercase tracking-widest text-xs hover:bg-gold-500 hover:text-white transition duration-300 shadow-lg">
+                                ${btnText}
+                            </a>
                         </div>
                     `;
                 }
@@ -1091,6 +1101,46 @@
         }
 
         // --- Translations ---
+        function switchLanguage(lang) {
+            currentLang = lang;
+            const elements = document.querySelectorAll('[data-i18n]');
+            
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    if (translations[lang][key].includes('<')) {
+                        el.innerHTML = translations[lang][key];
+                    } else {
+                        el.innerText = translations[lang][key];
+                    }
+                }
+            });
+
+            // Update Placeholders
+            const placeholders = document.querySelectorAll('[data-placeholder]');
+            placeholders.forEach(el => {
+                const key = el.getAttribute('data-placeholder');
+                if(translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+
+            // Toggle active classes on buttons
+            document.getElementById('btn-en').classList.toggle('lang-active', lang === 'en');
+            document.getElementById('btn-am').classList.toggle('lang-active', lang === 'am');
+
+            // Update Font Family
+            if (lang === 'am') {
+                document.body.style.fontFamily = "'Noto Sans Ethiopic', 'Lato', sans-serif";
+            } else {
+                document.body.style.fontFamily = "'Lato', 'Noto Sans Ethiopic', sans-serif";
+            }
+            
+            // Re-render the dynamic lists in the new language
+            renderMenu();
+        }
+
+        // Initialize the dynamic lists on load
         document.addEventListener('DOMContentLoaded', () => {
             renderMenu();
             updateCarousel();
